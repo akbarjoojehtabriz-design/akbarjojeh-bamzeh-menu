@@ -19,43 +19,123 @@ header{background:linear-gradient(120deg,var(--red),var(--orange));color:white;p
 <main class="wrap"><div class="notice">قیمت‌ها به تومان هستند. برای اطلاع از موجودی روز با رستوران تماس بگیرید.</div><nav class="tabs" id="tabs" aria-label="دسته‌بندی منو"></nav><section><div class="section-title"><h2 id="sectionName"></h2></div><div class="items" id="items"></div></section><footer>اکبرجوجه بامزه‌س! ❤️</footer></main>
 <script>
 const sections=[
- {title:"اکبرجوجه",items:[{name:"اکبرجوجه",rice:930000,noRice:760000,desc:"همراه سس مخصوص"}]},
+ {title:"اکبرجوجه",items:[
+  {name:"اکبرجوجه",rice:930000,noRice:760000,desc:"جوجه مرغی برگزیده و ناز پرورده، از دیار مازرون؛ آرمیده در آغوش کره محلی؛ به نرمی گلبرگ زعفرون؛ با،مزه"}
+ ]},
  {title:"کته خورشت",items:[
-  {name:"زرشک‌پلو با ران مرغ",price:750000},{name:"زرشک‌پلو با سینه مرغ",price:800000},
-  {name:"خوراک ران مرغ (زرشک‌پلو)",price:580000},{name:"خوراک سینه مرغ (زرشک‌پلو)",price:630000},
-  {name:"فسنجان مرغ با ران",price:910000},{name:"فسنجان مرغ با سینه",price:960000},
-  {name:"خوراک ران مرغ (فسنجان)",price:740000},{name:"خوراک سینه مرغ (فسنجان)",price:790000},
-  {name:"خورشت فسنجان با گوشت",rice:940000,noRice:770000},{name:"خورشت قورمه‌سبزی",rice:790000,noRice:620000},{name:"خورشت قیمه سیب‌زمینی",rice:790000,noRice:620000}]},
- {title:"کته ماهی",items:[
-  {name:"ماهی کبابی",rice:1290000,noRice:1120000},{name:"ماهی کبابی سیخی",rice:1290000,noRice:1120000},{name:"ماهی سوخاری",rice:1340000,noRice:1170000}]},
+  {name:"زرشک‌پلو با ران مرغ",price:750000,desc:"خوانی از عطر و رنگ و طعم"},
+  {name:"زرشک‌پلو با سینه مرغ",price:800000},
+  {name:"خوراک ران مرغ (زرشک‌پلو)",price:580000},
+  {name:"خوراک سینه مرغ (زرشک‌پلو)",price:630000},
+  {name:"فسنجان مرغ با ران",price:910000},
+  {name:"فسنجان مرغ با سینه",price:960000},
+  {name:"خوراک ران مرغ (فسنجان)",price:740000},
+  {name:"خوراک سینه مرغ (فسنجان)",price:790000},
+  {name:"خورشت فسنجان با گوشت",rice:940000,noRice:770000},
+  {name:"خورشت قورمه‌سبزی",rice:790000,noRice:620000},
+  {name:"خورشت قیمه سیب‌زمینی",rice:790000,noRice:620000}
+ ]},
+ {title:"کته ماهی",fish:true,items:[
+  {name:"ماهی کبابی",rice:1290000,noRice:1120000},
+  {name:"ماهی کبابی سیخی",rice:1290000,noRice:1120000},
+  {name:"ماهی سوخاری",rice:1340000,noRice:1170000}
+ ]},
  {title:"کته کباب",items:[
-  {name:"جوجه کباب",rice:250000,noRice:80000},{name:"کباب کوبیده",rice:750000,noRice:580000},{name:"کباب چنجه مخصوص",rice:1900000,noRice:1730000},{name:"کباب ترش مخصوص",rice:1900000,noRice:1730000},{name:"کباب کوبیده مخصوص",rice:1050000,noRice:880000},{name:"کباب کوبیده دو سیخ",rice:1100000,noRice:930000},{name:"کباب کوبیده بازاری",rice:1150000,noRice:980000},{name:"کباب دیگی",rice:800000,noRice:630000},{name:"جوجه کباب مخصوص",rice:850000,noRice:680000},{name:"جوجه کباب ترش",rice:900000,noRice:730000},{name:"کباب وزیری",rice:1100000,noRice:930000},{name:"خوراک بال و ماهیچه",price:600000,desc:"یک پرس"}]},
- {title:"غذاهای گیاهی",subtitle:"(بدون گوشت و برنج)",items:[{name:"کشک بادمجان",price:420000},{name:"میرزا قاسمی",price:380000},{name:"باقالا قاتق",price:410000}]},
- {title:"کته اضافه",items:[{name:"کته زعفرانی",price:300000},{name:"کته سماق",price:330000},{name:"کته سبزی",price:330000}]},
- {title:"سوپ و آش",items:[{name:"سوپ زعفرانی",price:130000},{name:"آش رشته مخصوص",price:180000}]},
- {title:"سالاد",items:[{name:"سالاد فصل",price:200000},{name:"سالاد کلم",price:170000},{name:"سالاد شیرازی",price:150000},{name:"سالاد مخصوص",price:425000}]},
- {title:"پیش‌غذا",items:[{name:"ماست",price:130000},{name:"ماست بورانی",price:170000},{name:"سیرماست",price:140000},{name:"ماست‌وخیار",price:150000},{name:"ماست دلار",price:150000},{name:"سیرترشی",price:110000},{name:"ترشی",price:50000},{name:"زیتون",price:150000},{name:"زیتون پرورده",price:200000}]},
- {title:"سرویس کامل",items:[{name:"سرویس کامل",price:450000,desc:"شامل سوپ، سالاد، ماست و نوشیدنی"}]},
+  {name:"جوجه کباب",rice:250000,noRice:80000},
+  {name:"کباب کوبیده",rice:750000,noRice:580000},
+  {name:"کباب چنجه مخصوص",rice:1900000,noRice:1730000},
+  {name:"کباب ترش مخصوص",rice:1900000,noRice:1730000},
+  {name:"کباب کوبیده مخصوص",rice:1050000,noRice:880000},
+  {name:"کباب کوبیده دو سیخ",rice:1100000,noRice:930000},
+  {name:"کباب کوبیده بازاری",rice:1150000,noRice:980000},
+  {name:"کباب دیگی",rice:800000,noRice:630000},
+  {name:"جوجه کباب مخصوص",rice:850000,noRice:680000},
+  {name:"جوجه کباب ترش",rice:900000,noRice:730000},
+  {name:"کباب وزیری",rice:1100000,noRice:930000},
+  {name:"خوراک بال و ماهیچه",price:600000,desc:"یک پرس"}
+ ]},
+ {title:"غذاهای گیاهی",subtitle:"(بدون گوشت و برنج)",items:[
+  {name:"کشک بادمجان",price:420000,desc:"روایتی ست از: بادمجانی بر آتش اجاق، نعنایی سوخته و کشکی برخواسته از دل کوزه"},
+  {name:"میرزا قاسمی",price:380000,desc:"چون بادمجان به هیزم سوخت و سیر به آتش بوئید غذایی پدید آمد که دل باران هم برایش ضعف میرود."},
+  {name:"باقالا قاتوق",price:410000,desc:"سرگذشتی از طبیعت شمال؛ باقالا، سیر و شوید که با صدای باران پخته."}
+ ]},
+ {title:"کته اضافه",items:[
+  {name:"کته زعفرانی",price:300000,desc:"چونان قرصِ زرّین بر خوان نشسته، عطرِ جان‌فزایِ زعفران از وی برمی‌خیزد و دیده و دل را به یک‌بار می‌نوازد"},
+  {name:"کته سماق",price:330000,desc:"به رنگِ شفقِ غروب آراسته، ترش‌کام و خوش‌بو"},
+  {name:"کته سبزی",price:330000,desc:"آراسته به سبزه‌های خوش‌عطرِ باغ، چون بهارِ نوبر بر خوان، جلوه‌گر"}
+ ]},
+ {title:"سوپ و آش",items:[
+  {name:"سوپ زعفرانی",price:130000,desc:"نوشداروی شب های خاموش نفس گرم خانه ای روشن هر قاشقش مرهمی بر زخم های روزگار"},
+  {name:"آش رشته مخصوص",price:180000,desc:"میراثِ دیرینِ دیگ ها؛ قصّه ی نذر مادران؛ چراغِ روشنِ سفره های جمعیِ مردمانِ کهن؛"}
+ ]},
+ {title:"سالاد",items:[
+  {name:"سالاد فصل",price:200000,desc:"خوانِ رنگارنگ بوستان؛  نسیم باغ و طراوت بهاران به کام خورندگان"},
+  {name:"سالاد کلم",price:170000,desc:"چون نغمه ای دلنشین بر کام سبک و فرح بخش  جهت نشاط جان و رونق سفره"},
+  {name:"سالاد شیرازی",price:150000,desc:"طراوت نسیم بهاران زینتِ خوانِ طعام؛ تحفه ای از باغ و بوستان"},
+  {name:"سالاد مخصوص",price:425000,desc:"کاهو، کلم، هویج، خیارشور، قارچ و فیله مرغ"}
+ ]},
+ {title:"پیش‌غذا",items:[
+  {name:"ماست",price:130000,desc:"سپید پاک نهادِ خوان\nمایه ی خنکی جان"},
+  {name:"ماست بورانی",price:170000,desc:"ردّ آتشی خاموش بر ماست سپید گوارا\nلطیف و خوش عطر"},
+  {name:"سیرماست",price:140000,desc:"ترکیب خنکای ماست و تندی دلنشین سیر\nکام خورندگان به شادی"},
+  {name:"ماست‌وخیار",price:150000,desc:"خوراکِ فرح بخشِ تابستانی؛\nخوردنی ای سبک و دلپذیر که:\nگرمای روزگار را فرو نشاند\nو جان را طراوت بخشد"},
+  {name:"ماست دلار",price:150000,desc:"رایحه ی باران خورده ی گیلان"},
+  {name:"سیرترشی",price:110000,desc:"گوهرِ کهنِ سفره های دیرینه\nکه سالها در سرکه آرمیده"},
+  {name:"ترشی",price:50000},
+  {name:"زیتون",price:150000,desc:"ساده امّا شریف\nزینت بخشِ خوان \nو مایه ی فرح دل"},
+  {name:"زیتون پرورده",price:200000,desc:"مسافری از شمال\nکه از گردو طبع گرفته و از انار طعم"}
+ ]},
+ {title:"سرویس کامل",items:[
+  {name:"سرویس کامل",price:450000,desc:"شامل سوپ، سالاد، ماست و نوشیدنی"}
+ ]},
  {title:"نوشیدنی",items:[
-  {name:"نوشابه قوطی",price:100000},{name:"نوشابه خانواده",price:140000},{name:"دلستر قوطی",price:100000},
-  {name:"دوغ محلی",price:75000},{name:"دوغ محلی خانواده",price:150000},{name:"آب معدنی کوچک",price:25000},{name:"نوشیدنی طبیعی",price:120000}]}
+  {name:"نوشابه قوطی",price:100000,desc:"۳۳۰ میلی‌لیتر"},
+  {name:"نوشابه خانواده",price:140000,desc:"۱.۵ لیتر"},
+  {name:"دلستر قوطی",price:100000,desc:"۳۳۰ میلی‌لیتر"},
+  {name:"دوغ محلی",price:75000,desc:"۳۳۰ میلی‌لیتر"},
+  {name:"دوغ محلی خانواده",price:150000,desc:"۱.۳ لیتر"},
+  {name:"آب معدنی کوچک",price:25000,desc:"۵۰۰ میلی‌لیتر"},
+  {name:"نوشیدنی طبیعی",price:120000}
+ ]}
 ];
+
 const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
-let active=0;const tabs=document.getElementById('tabs'),items=document.getElementById('items'),sectionName=document.getElementById('sectionName');
+let active=0;
+const tabs=document.getElementById('tabs');
+const items=document.getElementById('items');
+const sectionName=document.getElementById('sectionName');
+
 function render(){
  tabs.innerHTML='';
- sections.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.title;b.className=i===active?'active':'';b.onclick=()=>{active=i;render()};tabs.appendChild(b)});
+ sections.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.textContent=s.title;
+  b.className=i===active?'active':'';
+  b.onclick=()=>{active=i;render()};
+  tabs.appendChild(b);
+ });
  const s=sections[active];
  sectionName.innerHTML=s.subtitle?`${s.title} <small>${s.subtitle}</small>`:s.title;
  items.innerHTML='';
  s.items.forEach(it=>{
-  const card=document.createElement('article');card.className='item';let price='';
-  if(it.rice!==undefined){price=`<div class="price">${money(it.rice)}<small>با کته</small></div><div class="price">${money(it.noRice)}<small>خوراک</small></div>`}
-  else if(it.price!==undefined){price=`<div class="price">${money(it.price)}</div>`}
-  else{price='<div class="price">قیمت روز</div>'}
-  card.innerHTML=`<div class="item-top"><div><div class="name">${it.name}</div>${it.desc?`<div class="desc">${it.desc}</div>`:''}</div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end">${price}</div></div>`;
-  items.appendChild(card)
- })
+  const card=document.createElement('article');
+  card.className='item';
+  let price='';
+  if(it.rice!==undefined){
+   const riceLabel='با کته';
+   price=`<div class="price">${money(it.rice)}<small>${riceLabel}</small></div>
+   <div class="price">${money(it.noRice)}<small>خوراک</small></div>`;
+  }else if(it.price!==undefined){
+   price=`<div class="price">${money(it.price)}</div>`;
+  }else{
+   price='<div class="price">قیمت روز</div>';
+  }
+  card.innerHTML=`<div class="item-top">
+   <div><div class="name">${it.name}</div>
+   ${it.desc?`<div class="desc">${it.desc.replace(/\n/g,'<br>')}</div>`:''}</div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end">${price}</div>
+  </div>`;
+  items.appendChild(card);
+ });
 }
 render();
-</script></body></html>
