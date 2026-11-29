@@ -152,7 +152,7 @@ function render(){
  items.innerHTML='';
  s.items.forEach(it=>{
   const card=document.createElement('article');card.className='item';
-  const src=imageMap[it.name.trim()]||sectionImages[s.title];
+const src=imageMap[it.name.trim()]||"";
   let price='';
   if(it.rice!==undefined){const riceLabel=s.title==='کته ماهی'?'با برنج':'با کته';price=`<div class="price">${money(it.rice)}<small>${riceLabel}</small></div><div class="price">${money(it.noRice)}<small>خوراک</small></div>`}
   else if(it.price!==undefined){price=`<div class="price">${money(it.price)}</div>`}
