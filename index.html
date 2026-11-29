@@ -99,15 +99,47 @@ const sections=[
 
 // تصاویر واقعی ارسال‌شده برای منو؛ برای هر گروه، عکس نزدیک و مرتبط انتخاب شده است.
 const imageMap={
- "اکبرجوجه":"images/akbarjoojeh.webp",
- "خورشت فسنجان مرغ (ران)":"images/fesenjan.webp","خورشت فسنجان مرغ (سینه)":"images/fesenjan.webp","خورشت فسنجان  گوشت":"images/fesenjan.webp",
- "ماهی کبابی":"images/fish-kababi.webp","ماهی کبابی سیخی":"images/fish-kababi.webp","ماهی سوخاری":"images/fish.webp",
- "خوراک بال و ماهیچه":"images/bal-ketf.webp","سالاد فصل":"images/salad-fasl.webp","سالاد شیرازی":"images/salad-fasl.webp","سالاد کلم":"images/salad-cabbage.webp",
- "ترشی کلم قرمز":"images/torshi-kalam.webp","دوغ محلی":"images/doogh.webp","دوغ محلی خانواده":"images/doogh.webp",
- "ماست":"images/yogurt.webp","ماست بورانی":"images/yogurt.webp","سیرماست":"images/yogurt.webp","ماست‌وخیار":"images/yogurt.webp","ماست دلار":"images/yogurt.webp",
- "زیتون":"images/olive.webp","زیتون پرورده":"images/olive.webp","سوپ زعفرانی":"images/soup.webp","کته زعفرانی":"images/kateh.webp","کته سماق":"images/kateh-sabzi.webp","کته سبزی":"images/kateh-sabzi.webp","میرزا قاسمی":"images/mirza-ghasemi.webp"
+ const imageMap={
+ "اکبرجوجه":"akbarjoojeh.webp",
+ "خورشت فسنجان مرغ (ران)":"fesenjan.webp",
+ "خورشت فسنجان مرغ (سینه)":"fesenjan.webp",
+ "خورشت فسنجان  گوشت":"fesenjan.webp",
+ "ماهی کبابی":"fish-kababi.webp",
+ "ماهی کبابی سیخی":"fish-kababi.webp",
+ "ماهی سوخاری":"fish.webp",
+ "خوراک بال و ماهیچه":"bal-ketf.webp",
+ "سالاد فصل":"salad-fasl.webp",
+ "سالاد شیرازی":"salad-fasl.webp",
+ "سالاد کلم":"salad-fasl.webp",
+ "ترشی کلم قرمز":"torshi-kalam.webp",
+ "دوغ محلی":"doogh.webp",
+ "دوغ محلی خانواده":"doogh.webp",
+ "ماست":"yogurt.webp",
+ "ماست بورانی":"yogurt.webp",
+ "سیرماست":"yogurt.webp",
+ "ماست‌وخیار":"yogurt.webp",
+ "ماست دلار":"yogurt.webp",
+ "زیتون":"olive.webp",
+ "زیتون پرورده":"olive.webp",
+ "سوپ زعفرانی":"soup.webp",
+ "کته زعفرانی":"kateh.webp",
+ "کته سماق":"kateh-sabzi.webp",
+ "کته سبزی":"kateh-sabzi.webp",
+ "میرزا قاسمی":"mirza-ghasemi.webp"
 };
-const sectionImages={"اکبرجوجه":"images/akbarjoojeh.webp","کته خورشت":"images/fesenjan.webp","کته ماهی":"images/fish-kababi.webp","کته کباب":"images/bal-ketf.webp","غذاهای گیاهی":"images/mirza-ghasemi.webp","کته اضافه":"images/kateh.webp","سوپ و آش":"images/soup.webp","سالاد":"images/salad-fasl.webp","پیش‌غذا":"images/yogurt.webp","سرویس کامل":"images/salad-fasl.webp","نوشیدنی":"images/doogh.webp"};
+const sectionImages={
+ "اکبرجوجه":"akbarjoojeh.webp",
+ "کته خورشت":"fesenjan.webp",
+ "کته ماهی":"fish-kababi.webp",
+ "کته کباب":"bal-ketf.webp",
+ "غذاهای گیاهی":"mirza-ghasemi.webp",
+ "کته اضافه":"kateh.webp",
+ "سوپ و آش":"soup.webp",
+ "سالاد":"salad-fasl.webp",
+ "پیش‌غذا":"yogurt.webp",
+ "سرویس کامل":"salad-fasl.webp",
+ "نوشیدنی":"doogh.webp"
+};
 const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
 let active=0;
 const tabs=document.getElementById('tabs');
