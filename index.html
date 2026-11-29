@@ -240,7 +240,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
    <button class="cart-clear" onclick="clearCart()">خالی کردن سبد</button>
    <button class="cart-next" onclick="showCheckoutMessage()">ادامه و ثبت سفارش</button>
   </div>
-  <p class="cart-note">ثبت و ارسال نهایی سفارش در مرحله بعد به منو اضافه می‌شود.</p>
+  <p class="cart-note">با انتخاب ادامه، سفارش شما در واتساپ رستوران آماده ارسال می‌شود.</p>
  </div>
 </div>
 
@@ -664,8 +664,77 @@ function closeCart(){
  document.body.style.overflow="";
 }
 
+/* ثبت سفارش و ارسال به واتساپ */
 function showCheckoutMessage(){
- alert("سبد خرید آماده است! ثبت و ارسال سفارش در مرحله بعد به منوی بامزه اضافه می‌شود. ❤️");
+ if(!cart.length){
+  alert("سبد خرید خالی است!");
+  return;
+ }
+
+ const customerName=prompt("نام و نام خانوادگی خود را وارد کنید:");
+ if(customerName===null)return;
+ if(!customerName.trim()){
+  alert("لطفاً نام خود را وارد کنید.");
+  return;
+ }
+
+ const customerPhone=prompt("شماره تماس خود را وارد کنید:");
+ if(customerPhone===null)return;
+ if(!customerPhone.trim()){
+  alert("لطفاً شماره تماس را وارد کنید.");
+  return;
+ }
+
+ const method=prompt("روش دریافت سفارش را انتخاب کنید:\n۱- ارسال به آدرس\n۲- تحویل حضوری از رستوران");
+ if(method===null)return;
+
+ const selectedMethod=method.trim();
+ if(selectedMethod!=="1" && selectedMethod!=="2" && selectedMethod!=="۱" && selectedMethod!=="۲"){
+  alert("لطفاً عدد ۱ یا ۲ را وارد کنید.");
+  return;
+ }
+
+ const isDelivery=selectedMethod==="1" || selectedMethod==="۱";
+ let address="";
+
+ if(isDelivery){
+  address=prompt("لطفاً آدرس کامل محل تحویل را وارد کنید:");
+  if(address===null)return;
+  if(!address.trim()){
+   alert("برای ارسال سفارش، وارد کردن آدرس ضروری است.");
+   return;
+  }
+ }
+
+ const note=prompt("اگر توضیحی برای سفارش دارید بنویسید (اختیاری):")||"ندارد";
+
+ const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+ const orderLines=cart.map((item,index)=>
+  (index+1)+"- "+item.name+" ("+item.option+")"+
+  "\nتعداد: "+item.qty+
+  "\nقیمت واحد: "+money(item.price)+
+  "\nجمع: "+money(item.price*item.qty)
+ ).join("\n\n");
+
+ const message=
+ "🍽️ سفارش جدید از منوی آنلاین اکبرجوجه بامزه\n"+
+ "━━━━━━━━━━━━━━\n"+
+ "👤 نام مشتری: "+customerName.trim()+"\n"+
+ "📞 شماره تماس: "+customerPhone.trim()+"\n"+
+ "📦 روش دریافت: "+(isDelivery?"ارسال به آدرس":"تحویل حضوری")+"\n"+
+ (isDelivery?"📍 آدرس: "+address.trim()+"\n":"")+
+ "━━━━━━━━━━━━━━\n"+
+ "🛒 اقلام سفارش:\n\n"+
+ orderLines+
+ "\n\n━━━━━━━━━━━━━━\n"+
+ "💰 مبلغ کل: "+money(total)+"\n"+
+ "📝 توضیحات: "+note.trim()+"\n"+
+ "━━━━━━━━━━━━━━\n"+
+ "سفارش از منوی آنلاین ثبت شده است.";
+
+ const whatsappURL="https://wa.me/989114924083?text="+encodeURIComponent(message);
+ window.location.href=whatsappURL;
 }
 
 function render(){
