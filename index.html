@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -23,7 +24,9 @@ header p{margin:2px 0 0;color:#fff5df;font-size:13px}
 .hero p{font-size:12px;margin:0 0 12px;color:#fff1d9}
 .hero-collage{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
 .hero-collage img{width:100%;height:75px;object-fit:cover;border-radius:10px;border:2px solid #ffffff55}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
 .hero-button,.action-button{display:inline-block;text-decoration:none;border:0;border-radius:12px;padding:9px 15px;font-size:13px;font-weight:bold;background:var(--yellow);color:#512318}
+.share-menu-button{border:1px solid #ffffff80;border-radius:12px;padding:9px 15px;font-size:13px;font-weight:bold;background:#ffffff20;color:white}
 .section-block{margin:22px 0}
 .section-title{display:flex;align-items:center;gap:9px;margin:10px 2px 12px}
 .section-title:before{content:"";width:7px;height:25px;border-radius:8px;background:var(--yellow);flex-shrink:0}
@@ -148,7 +151,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
   <img src="kateh-sabzi.webp" alt="کته سبزی">
   <img src="mirza-ghasemi.webp" alt="میرزا قاسمی">
  </div>
- <a class="hero-button" href="#menu">مشاهده منو</a>
+ <div class="hero-actions">
+  <a class="hero-button" href="#menu">مشاهده منو</a>
+  <button class="share-menu-button" type="button" onclick="shareMenu()">📤 اشتراک‌گذاری منو</button>
+ </div>
 </section>
 
 <section class="section-block" id="featuredSection">
@@ -574,6 +580,31 @@ document.querySelectorAll(".filters button").forEach(button=>{
 });
 
 searchInput.addEventListener("input",renderMenu);
+
+/* اشتراک‌گذاری لینک منوی رستوران */
+async function shareMenu(){
+ const menuUrl="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";
+ const message="🍽️ منوی آنلاین اکبرجوجه بامزه\nطعم شمال، مهمان سفره شما!\n\nبرای دیدن منو و قیمت غذاها روی لینک زیر بزنید:\n"+menuUrl;
+
+ try{
+  if(navigator.share){
+   await navigator.share({
+    title:"منوی آنلاین اکبرجوجه بامزه",
+    text:message,
+    url:menuUrl
+   });
+  }else if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(message);
+   alert("لینک منو کپی شد. حالا می‌توانید آن را در بله، تلگرام یا هر برنامه دیگری ارسال کنید.");
+  }else{
+   prompt("متن زیر را کپی و برای دوستانتان ارسال کنید:",message);
+  }
+ }catch(error){
+  if(error.name!=="AbortError"){
+   prompt("متن زیر را کپی و برای دوستانتان ارسال کنید:",message);
+  }
+ }
+}
 
 /* منطق سبد خرید */
 let cart=[];
