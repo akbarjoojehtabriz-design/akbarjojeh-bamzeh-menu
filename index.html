@@ -1,10 +1,12 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c62828">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.json">
 <title>منوی اکبرجوجه بامزه</title>
 <style>
 :root{--red:#c62828;--orange:#f36b21;--yellow:#ffc928;--ink:#292321;--muted:#756d68;--cream:#fffaf1;--card:#fff;--line:#f0e5d9;--green:#27834d}
@@ -93,8 +95,6 @@ header p{margin:2px 0 0;color:#fff5df;font-size:13px}
 .qr-card a{color:var(--red);font-size:12px}
 footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 .hidden{display:none!important}
-
-/* سبد خرید شناور */
 .cart-float{position:fixed;bottom:14px;left:14px;right:14px;z-index:1000;max-width:520px;margin:auto;border:0;border-radius:16px;padding:12px 17px;background:linear-gradient(110deg,var(--red),var(--orange));color:white;box-shadow:0 5px 22px #70251f55;display:flex;align-items:center;justify-content:space-between;font-weight:bold}
 .cart-float small{display:block;font-size:11px;font-weight:normal;color:#fff2df}
 .cart-count{background:var(--yellow);color:#542015;border-radius:30px;min-width:28px;height:28px;padding:2px 8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
@@ -581,18 +581,13 @@ document.querySelectorAll(".filters button").forEach(button=>{
 
 searchInput.addEventListener("input",renderMenu);
 
-/* اشتراک‌گذاری لینک منوی رستوران */
 async function shareMenu(){
  const menuUrl="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";
  const message="🍽️ منوی آنلاین اکبرجوجه بامزه\nطعم شمال، مهمان سفره شما!\n\nبرای دیدن منو و قیمت غذاها روی لینک زیر بزنید:\n"+menuUrl;
 
  try{
   if(navigator.share){
-   await navigator.share({
-    title:"منوی آنلاین اکبرجوجه بامزه",
-    text:message,
-    url:menuUrl
-   });
+   await navigator.share({title:"منوی آنلاین اکبرجوجه بامزه",text:message,url:menuUrl});
   }else if(navigator.clipboard && window.isSecureContext){
    await navigator.clipboard.writeText(message);
    alert("لینک منو کپی شد. حالا می‌توانید آن را در بله، تلگرام یا هر برنامه دیگری ارسال کنید.");
@@ -600,13 +595,10 @@ async function shareMenu(){
    prompt("متن زیر را کپی و برای دوستانتان ارسال کنید:",message);
   }
  }catch(error){
-  if(error.name!=="AbortError"){
-   prompt("متن زیر را کپی و برای دوستانتان ارسال کنید:",message);
-  }
+  if(error.name!=="AbortError")prompt("متن زیر را کپی و برای دوستانتان ارسال کنید:",message);
  }
 }
 
-/* منطق سبد خرید */
 let cart=[];
 try{
  const savedCart=JSON.parse(localStorage.getItem("bamzehCart")||"[]");
@@ -694,7 +686,6 @@ function closeCart(){
  document.body.style.overflow="";
 }
 
-/* اشتراک‌گذاری سبد خرید */
 async function shareCart(){
  if(!cart.length){
   alert("سبد خرید خالی است!");
@@ -702,7 +693,6 @@ async function shareCart(){
  }
 
  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-
  const orderLines=cart.map((item,index)=>
   (index+1)+"- "+item.name+" ("+item.option+")"+
   "\nتعداد: "+item.qty+
@@ -721,10 +711,7 @@ async function shareCart(){
 
  try{
   if(navigator.share){
-   await navigator.share({
-    title:"سبد خرید اکبرجوجه بامزه",
-    text:message
-   });
+   await navigator.share({title:"سبد خرید اکبرجوجه بامزه",text:message});
   }else if(navigator.clipboard && window.isSecureContext){
    await navigator.clipboard.writeText(message);
    alert("متن سبد خرید کپی شد. حالا می‌توانید آن را در بله یا برنامه دلخواه ارسال کنید.");
@@ -732,13 +719,10 @@ async function shareCart(){
    prompt("متن سبد خرید را کپی کنید:",message);
   }
  }catch(error){
-  if(error.name!=="AbortError"){
-   prompt("متن سبد خرید را کپی کنید:",message);
-  }
+  if(error.name!=="AbortError")prompt("متن سبد خرید را کپی کنید:",message);
  }
 }
 
-/* ثبت سفارش و ارسال به واتساپ */
 function showCheckoutMessage(){
  if(!cart.length){
   alert("سبد خرید خالی است!");
@@ -781,7 +765,6 @@ function showCheckoutMessage(){
  }
 
  const note=prompt("اگر توضیحی برای سفارش دارید بنویسید (اختیاری):")||"ندارد";
-
  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
 
  const orderLines=cart.map((item,index)=>
@@ -822,6 +805,15 @@ renderCart();
 const menuUrl="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";
 document.getElementById("menuQR").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(menuUrl);
 document.getElementById("menuLink").href=menuUrl;
+
+/* ثبت و فعال‌سازی قابلیت آفلاین */
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(error=>{
+   console.error("Service Worker registration failed:",error);
+  });
+ });
+}
 </script>
 </body>
 </html>
