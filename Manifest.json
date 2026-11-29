@@ -1,0 +1,22 @@
+
+{
+  "name": "اکبرجوجه بامزه",
+  "short_name": "بامزه",
+  "description": "منوی آنلاین رستوران اکبرجوجه بامزه در تبریز",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf1",
+  "theme_color": "#c62828",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
