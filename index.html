@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -97,67 +98,63 @@ const sections=[
  ]}
 ];
 
-// تصاویر واقعی ارسال‌شده برای منو؛ برای هر گروه، عکس نزدیک و مرتبط انتخاب شده است.
+// فقط عکس‌هایی که محتوای آن‌ها با هم بررسی و تأیید شده است
 const imageMap={
- "اکبرجوجه":"akbarjoojeh.webp",
- "خورشت فسنجان مرغ (ران)":"fesenjan.webp",
- "خورشت فسنجان مرغ (سینه)":"fesenjan.webp",
- "خورشت فسنجان  گوشت":"fesenjan.webp",
- "ماهی کبابی":"fish-kababi.webp",
- "ماهی کبابی سیخی":"fish-kababi.webp",
- "ماهی سوخاری":"fish.webp",
- "خوراک بال و ماهیچه":"bal-ketf.webp",
- "سالاد فصل":"salad-fasl.webp",
- "سالاد شیرازی":"salad-fasl.webp",
- "سالاد کلم":"salad-fasl.webp",
- "ترشی کلم قرمز":"torshi-kalam.webp",
- "دوغ محلی":"doogh.webp",
- "دوغ محلی خانواده":"doogh.webp",
- "ماست":"yogurt.webp",
- "ماست بورانی":"yogurt.webp",
- "سیرماست":"yogurt.webp",
- "ماست‌وخیار":"yogurt.webp",
- "ماست دلار":"yogurt.webp",
- "زیتون":"olive.webp",
- "زیتون پرورده":"olive.webp",
- "سوپ زعفرانی":"soup.webp",
- "کته زعفرانی":"kateh.webp",
- "کته سماق":"kateh-sabzi.webp",
+ "کشک بادمجان":"fesenjan.webp",
+ "ماهی کبابی":"fish.webp",
+ "ماهی کبابی سیخی":"fish.webp",
+ "جوجه کباب ترش":"fish-kababi.webp",
  "کته سبزی":"kateh-sabzi.webp",
- "میرزا قاسمی":"mirza-ghasemi.webp"
+ "میرزا قاسمی":"mirza-ghasemi.webp",
+ "آش رشته مخصوص":"olive.webp",
+ "سالاد فصل":"akbarjoojeh.webp",
+ "سالاد شیرازی":"salad-fasl.webp",
+ "خورشت قیمه سیب‌زمینی":"soup.webp",
+ "ترشی کلم قرمز":"torshi-kalam.webp",
+ "سالاد کلم":"yogurt.webp",
+ "دوغ محلی":"doogh.webp",
+ "دوغ محلی خانواده":"doogh.webp"
 };
-const sectionImages={
- "اکبرجوجه":"akbarjoojeh.webp",
- "کته خورشت":"fesenjan.webp",
- "کته ماهی":"fish-kababi.webp",
- "کته کباب":"bal-ketf.webp",
- "غذاهای گیاهی":"mirza-ghasemi.webp",
- "کته اضافه":"kateh.webp",
- "سوپ و آش":"soup.webp",
- "سالاد":"salad-fasl.webp",
- "پیش‌غذا":"yogurt.webp",
- "سرویس کامل":"salad-fasl.webp",
- "نوشیدنی":"doogh.webp"
-};
+
 const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
 let active=0;
 const tabs=document.getElementById('tabs');
 const items=document.getElementById('items');
 const sectionName=document.getElementById('sectionName');
+
 function render(){
  tabs.innerHTML='';
- sections.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.title;b.className=i===active?'active':'';b.onclick=()=>{active=i;render()};tabs.appendChild(b)});
+ sections.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.textContent=s.title;
+  b.className=i===active?'active':'';
+  b.onclick=()=>{active=i;render()};
+  tabs.appendChild(b);
+ });
  const s=sections[active];
  sectionName.innerHTML=s.subtitle?`${s.title} <small>${s.subtitle}</small>`:s.title;
  items.innerHTML='';
  s.items.forEach(it=>{
-  const card=document.createElement('article');card.className='item';
-const src=imageMap[it.name.trim()]||"";
+  const card=document.createElement('article');
+  card.className='item';
+  const src=imageMap[it.name.trim()];
   let price='';
-  if(it.rice!==undefined){const riceLabel=s.title==='کته ماهی'?'با برنج':'با کته';price=`<div class="price">${money(it.rice)}<small>${riceLabel}</small></div><div class="price">${money(it.noRice)}<small>خوراک</small></div>`}
-  else if(it.price!==undefined){price=`<div class="price">${money(it.price)}</div>`}
-  else{price='<div class="price">قیمت روز</div>'}
-  card.innerHTML=`<img class="item-photo" src="${src}" alt="${it.name.trim()}" loading="lazy" onerror="this.style.display='none'"><div class="item-body"><div class="item-top"><div><div class="name">${it.name}</div>${it.desc?`<div class="desc">${it.desc.replace(/\n/g,'<br>')}</div>`:''}</div><div class="price-wrap">${price}</div></div></div>`;
+  if(it.rice!==undefined){
+   const riceLabel=s.title==='کته ماهی'?'با برنج':'با کته';
+   price=`<div class="price">${money(it.rice)}<small>${riceLabel}</small></div><div class="price">${money(it.noRice)}<small>خوراک</small></div>`;
+  }
+  else if(it.price!==undefined){
+   price=`<div class="price">${money(it.price)}</div>`;
+  }
+  else{
+   price='<div class="price">قیمت روز</div>';
+  }
+
+  const photo=src
+   ? `<img class="item-photo" src="${src}" alt="${it.name.trim()}" loading="lazy" onerror="this.style.display='none'">`
+   : '';
+
+  card.innerHTML=`${photo}<div class="item-body"><div class="item-top"><div><div class="name">${it.name}</div>${it.desc?`<div class="desc">${it.desc.replace(/\n/g,'<br>')}</div>`:''}</div><div class="price-wrap">${price}</div></div></div>`;
   items.appendChild(card);
  });
 }
