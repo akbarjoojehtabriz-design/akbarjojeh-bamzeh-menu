@@ -1,22 +1,344 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#c62828"><title>منوی اکبرجوجه بامزه</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c62828">
+<title>منوی اکبرجوجه بامزه</title>
+
 <style>
-:root{--red:#c62828;--orange:#f36b21;--yellow:#ffc928;--ink:#292321;--muted:#756d68;--cream:#fffaf1;--card:#fff;--line:#f0e5d9}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8}
-header{background:linear-gradient(120deg,var(--red),var(--orange));color:white;padding:24px 16px 20px;text-align:center;border-radius:0 0 26px 26px;box-shadow:0 5px 18px #8b271b25}
-.logo{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:20px;padding:5px;margin-bottom:8px}h1{font-size:25px;margin:2px 0;font-weight:900}header p{margin:2px 0 0;color:#fff5df;font-size:13px}
-.wrap{max-width:760px;margin:auto;padding:16px 13px 40px}.notice{background:#fff1cf;border:1px solid #ffe09a;border-radius:14px;padding:9px 12px;color:#694b16;font-size:12px;margin:0 0 14px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:thin}.tabs button{white-space:nowrap;border:1px solid #f0c9a8;background:#fff;border-radius:999px;padding:8px 14px;color:#6c3b2d;font:inherit;font-size:13px;cursor:pointer}.tabs button.active{background:var(--red);color:white;border-color:var(--red);box-shadow:0 3px 9px #c6282825}
-.section-title{display:flex;align-items:center;gap:9px;margin:10px 2px 12px}.section-title:before{content:"";width:7px;height:25px;border-radius:8px;background:var(--yellow)}.section-title h2{font-size:19px;margin:0;color:var(--red)}.section-title h2 small{font-size:11px;font-weight:500;color:var(--muted)}
-.items{display:grid;grid-template-columns:1fr;gap:12px}.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #53331a08}.item-photo{width:100%;height:185px;display:block;object-fit:cover;background:#f7eee4}.item-body{padding:12px 14px 14px}.item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.name{font-weight:800;font-size:15px}.desc{font-size:12px;color:var(--muted);margin-top:2px;white-space:normal}.price{color:var(--red);font-weight:900;white-space:nowrap;font-size:14px}.price small{display:block;color:var(--muted);font-size:10px;font-weight:400;text-align:left}.price-wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.empty{padding:22px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
-@media(min-width:600px){.items{grid-template-columns:1fr 1fr}.wrap{padding-top:22px}.logo{width:96px;height:96px}.item-photo{height:165px}}
-</style></head>
+:root{
+ --red:#c62828;--orange:#f36b21;--yellow:#ffc928;
+ --ink:#292321;--muted:#756d68;--cream:#fffaf1;
+ --card:#fff;--line:#f0e5d9;--green:#27834d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--cream);color:var(--ink);
+ font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ background:linear-gradient(120deg,var(--red),var(--orange));
+ color:white;padding:24px 16px 20px;text-align:center;
+ border-radius:0 0 26px 26px;
+ box-shadow:0 5px 18px #8b271b25
+}
+.logo{
+ width:88px;height:88px;object-fit:contain;background:#fff;
+ border-radius:20px;padding:5px;margin-bottom:8px
+}
+h1{font-size:25px;margin:2px 0;font-weight:900}
+header p{margin:2px 0 0;color:#fff5df;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:16px 13px 40px}
+.notice{
+ background:#fff1cf;border:1px solid #ffe09a;border-radius:14px;
+ padding:9px 12px;color:#694b16;font-size:12px;margin:0 0 14px
+}
+.hero{
+ background:linear-gradient(135deg,#8e1717,#e95722);
+ border-radius:20px;padding:17px;color:white;margin-bottom:18px;
+ box-shadow:0 5px 15px #8b271b20;overflow:hidden
+}
+.hero h2{font-size:19px;margin:0 0 5px}
+.hero p{font-size:12px;margin:0 0 12px;color:#fff1d9}
+.hero-collage{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:6px;margin:12px 0
+}
+.hero-collage img{
+ width:100%;height:75px;object-fit:cover;
+ border-radius:10px;border:2px solid #ffffff55
+}
+.hero-button,.action-button{
+ display:inline-block;text-decoration:none;border:0;
+ border-radius:12px;padding:9px 15px;font-size:13px;
+ font-weight:bold;background:var(--yellow);color:#512318
+}
+.section-block{margin:22px 0}
+.section-title{
+ display:flex;align-items:center;gap:9px;margin:10px 2px 12px
+}
+.section-title:before{
+ content:"";width:7px;height:25px;border-radius:8px;
+ background:var(--yellow);flex-shrink:0
+}
+.section-title h2{font-size:19px;margin:0;color:var(--red)}
+.section-title h2 small{
+ font-size:11px;font-weight:500;color:var(--muted)
+}
+.items{display:grid;grid-template-columns:1fr;gap:12px}
+.item{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:16px;overflow:hidden;
+ box-shadow:0 3px 12px #53331a08;position:relative
+}
+.item-photo{
+ width:100%;height:185px;display:block;object-fit:cover;
+ background:#f7eee4
+}
+.item-body{padding:12px 14px 14px}
+.item-top{
+ display:flex;justify-content:space-between;gap:12px;
+ align-items:flex-start
+}
+.name{font-weight:800;font-size:15px}
+.desc{font-size:12px;color:var(--muted);margin-top:2px;white-space:normal}
+.price{
+ color:var(--red);font-weight:900;white-space:nowrap;font-size:14px
+}
+.price small{
+ display:block;color:var(--muted);font-size:10px;
+ font-weight:400;text-align:left
+}
+.price-wrap{
+ display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end
+}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.badge{
+ display:inline-block;border-radius:20px;padding:2px 8px;
+ font-size:10px;font-weight:bold;background:#fff0d2;color:#89521a
+}
+.badge.special{background:#ffe3e1;color:#a51e1e}
+.badge.popular{background:#fff0d2;color:#9b5a00}
+.badge.best{background:#ffe5d9;color:#b43c16}
+.badge.new{background:#e5f5e9;color:#247943}
+.favorite{
+ border:1px solid #f0d8d4;background:#fff;
+ color:#b7a19b;border-radius:50%;width:34px;height:34px;
+ font-size:19px;flex-shrink:0;line-height:1
+}
+.favorite.active{color:#d62945;background:#fff0f2}
+.item-heading{display:flex;justify-content:space-between;gap:8px}
+.empty{
+ padding:22px;text-align:center;color:var(--muted);
+ background:white;border:1px dashed var(--line);border-radius:14px
+}
+.tabs{
+ display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;
+ scrollbar-width:thin
+}
+.tabs button{
+ white-space:nowrap;border:1px solid #f0c9a8;background:#fff;
+ border-radius:999px;padding:8px 14px;color:#6c3b2d;
+ font-size:13px
+}
+.tabs button.active{
+ background:var(--red);color:white;border-color:var(--red);
+ box-shadow:0 3px 9px #c6282825
+}
+.search-box{margin:14px 0 10px}
+.search-box input{
+ width:100%;padding:12px 15px;border:1px solid #ead8c8;
+ border-radius:13px;background:white;font-size:14px;outline:none
+}
+.search-box input:focus{border-color:var(--orange)}
+.filters{
+ display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px
+}
+.filters button{
+ white-space:nowrap;border:1px solid #ead8c8;
+ background:white;border-radius:20px;padding:6px 12px;
+ font-size:11px;color:#69564d
+}
+.filters button.active{background:#ffe7d7;border-color:var(--orange);color:#a53a17}
+.featured-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
+}
+.featured-card{
+ background:white;border:1px solid var(--line);
+ border-radius:14px;overflow:hidden;cursor:pointer
+}
+.featured-card img{
+ width:100%;height:115px;object-fit:cover;display:block;
+ background:#f7eee4
+}
+.featured-content{padding:9px}
+.featured-name{font-size:12px;font-weight:bold}
+.featured-price{font-size:12px;color:var(--red);font-weight:bold;margin-top:4px}
+.featured-link{font-size:10px;color:var(--muted)}
+.exclusive-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+.exclusive-card{
+ background:white;border:1px solid #f0d7ca;
+ border-radius:14px;padding:12px
+}
+.exclusive-card h3{font-size:13px;margin:0 0 5px}
+.exclusive-card p{font-size:11px;color:var(--muted);margin:0}
+.exclusive-card .badge{margin-bottom:6px}
+.contact-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px
+}
+.contact-card{
+ display:block;text-decoration:none;text-align:center;
+ background:white;border:1px solid var(--line);
+ border-radius:13px;padding:11px 7px;color:var(--ink);
+ font-size:12px;font-weight:bold
+}
+.contact-card span{display:block;color:var(--red);font-size:11px;direction:ltr}
+.contact-card.whatsapp{background:#eaf8ed;border-color:#cdebd3}
+.contact-card.whatsapp span{color:#218347}
+.address-card,.discount-card,.qr-card{
+ background:white;border:1px solid var(--line);
+ border-radius:16px;padding:14px;margin-top:12px
+}
+.address-card p{font-size:13px;margin:3px 0 10px}
+.address-actions{display:flex;gap:8px;flex-wrap:wrap}
+.map-button{
+ display:inline-block;background:#fff0e7;color:#a33a1c;
+ padding:8px 12px;border-radius:10px;text-decoration:none;
+ font-size:12px;font-weight:bold
+}
+.discount-card{text-align:center}
+.discount-card p{font-size:12px;color:var(--muted);margin:5px 0}
+.qr-card{text-align:center}
+.qr-card img{
+ width:190px;height:190px;object-fit:contain;
+ display:block;margin:10px auto;background:white
+}
+.qr-card p{font-size:11px;color:var(--muted)}
+.qr-card a{color:var(--red);font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
+.hidden{display:none!important}
+@media(min-width:600px){
+ .items{grid-template-columns:1fr 1fr}
+ .wrap{padding-top:22px}
+ .logo{width:96px;height:96px}
+ .item-photo{height:165px}
+ .featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .exclusive-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero-collage img{height:105px}
+}
+</style>
+</head>
+
 <body>
-<header><img class="logo" src="logo.jpg" alt="لوگوی اکبرجوجه بامزه" onerror="this.style.display='none'"><h1>اکبرجوجه بامزه!</h1><p>اولین رستوران تخصصی غذاهای شمالی در تبریز   </p></header>
-<main class="wrap"><div class="notice">قیمت‌ها به تومان هستند. برای اطلاع از موجودی روز با رستوران تماس بگیرید.</div><nav class="tabs" id="tabs" aria-label="دسته‌بندی منو"></nav><section><div class="section-title"><h2 id="sectionName"></h2></div><div class="items" id="items"></div></section><footer>اکبرجوجه "بامزه‌" س! ❤️</footer></main>
+<header>
+ <img class="logo" src="logo.jpg" alt="لوگوی اکبرجوجه بامزه" onerror="this.style.display='none'">
+ <h1>اکبرجوجه بامزه!</h1>
+ <p>اولین رستوران تخصصی غذاهای شمالی در تبریز</p>
+</header>
+
+<main class="wrap">
+
+<div class="notice">
+ قیمت‌ها به تومان هستند. برای اطلاع از موجودی روز با رستوران تماس بگیرید.
+</div>
+
+<!-- ویترین ابتدای منو -->
+<section class="hero">
+ <h2>طعم شمال، مهمان سفره شما</h2>
+ <p>غذاهای محبوب و طعم‌های ویژه اکبرجوجه بامزه را ببینید.</p>
+ <div class="hero-collage">
+  <img src="akbarjoojeh.webp" alt="غذای رستوران">
+  <img src="fish.webp" alt="ماهی کبابی">
+  <img src="kateh-sabzi.webp" alt="کته سبزی">
+  <img src="mirza-ghasemi.webp" alt="میرزا قاسمی">
+ </div>
+ <a class="hero-button" href="#menu">مشاهده منو</a>
+</section>
+
+<!-- پیشنهاد ویژه -->
+<section class="section-block" id="featuredSection">
+ <div class="section-title"><h2>پیشنهاد ویژه بامزه</h2></div>
+ <div class="featured-grid" id="featuredGrid"></div>
+</section>
+
+<!-- غذاهای اختصاصی -->
+<section class="section-block">
+ <div class="section-title"><h2>طعم‌های منحصربه‌فرد بامزه</h2></div>
+ <div class="exclusive-grid" id="exclusiveGrid"></div>
+</section>
+
+<!-- تخفیف‌ها -->
+<section class="section-block">
+ <div class="section-title"><h2>تخفیف‌های داغ بامزه</h2></div>
+ <div class="discount-card" id="discountArea">
+  <strong>منتظر پیشنهادهای خوشمزه بامزه باشید!</strong>
+  <p>تخفیف‌های اختصاصی رستوران به‌محض فعال شدن در این بخش نمایش داده می‌شوند.</p>
+ </div>
+</section>
+
+<!-- جست‌وجو و فهرست -->
+<section id="menu" class="section-block">
+ <div class="section-title"><h2>منوی رستوران</h2></div>
+
+ <div class="search-box">
+  <input id="searchInput" type="search" placeholder="جست‌وجوی نام غذا..." aria-label="جست‌وجوی غذا">
+ </div>
+
+ <div class="filters" id="filters">
+  <button class="active" data-filter="همه">همه</button>
+  <button data-filter="اصلی">غذای اصلی</button>
+  <button data-filter="گیاهی">غذای گیاهی</button>
+  <button data-filter="سوپ و آش">سوپ و آش</button>
+  <button data-filter="سالاد">سالاد</button>
+  <button data-filter="پیش‌غذا">پیش‌غذا</button>
+  <button data-filter="نوشیدنی">نوشیدنی</button>
+  <button data-filter="علاقه‌مندی‌ها">❤️ علاقه‌مندی‌ها</button>
+ </div>
+
+ <nav class="tabs" id="tabs" aria-label="دسته‌بندی منو"></nav>
+
+ <div class="section-title"><h2 id="sectionName"></h2></div>
+ <div class="items" id="items"></div>
+</section>
+
+<!-- تماس و سفارش -->
+<section class="section-block">
+ <div class="section-title"><h2>ارتباط و سفارش</h2></div>
+
+ <div class="contact-grid">
+  <a class="contact-card" href="tel:04133192083">
+   ☎️ تماس با رستوران
+   <span>04133192083</span>
+  </a>
+  <a class="contact-card" href="tel:04133332745">
+   ☎️ تماس با رستوران
+   <span>04133332745</span>
+  </a>
+  <a class="contact-card whatsapp" href="https://wa.me/989114924083" target="_blank" rel="noopener">
+   💬 سفارش از واتساپ
+   <span>09114924083</span>
+  </a>
+  <a class="contact-card" href="https://snappfood.ir/restaurant/menu/%D8%A7%DA%A9%D8%A8%D8%B1_%D8%AC%D9%88%D8%AC%D9%87_%D8%A8%D8%A7%D9%85%D8%B2%D9%87-r-32mmy5/" target="_blank" rel="noopener">
+   🛵 سفارش از اسنپ‌فود
+   <span>ورود به صفحه سفارش</span>
+  </a>
+ </div>
+
+ <div class="address-card">
+  <strong>📍 آدرس رستوران</strong>
+  <p>تبریز، ولیعصر، پروین اعتصامی شمالی، نبش شش‌متری هشتم، ایران</p>
+  <div class="address-actions">
+   <a class="map-button" target="_blank" rel="noopener"
+    href="https://www.google.com/maps/search/?api=1&query=%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2%20%D9%88%D9%84%DB%8C%D8%B9%D8%B5%D8%B1%20%D9%BE%D8%B1%D9%88%DB%8C%D9%86%20%D8%A7%D8%B9%D8%AA%D8%B5%D8%A7%D9%85%DB%8C%20%D8%B4%D9%85%D8%A7%D9%84%DB%8C%20%D9%86%D8%A8%D8%B4%20%D8%B4%D8%B4%E2%80%8C%D9%85%D8%AA%D8%B1%DB%8C%20%D9%87%D8%B4%D8%AA%D9%85">
+    مسیریابی تا رستوران
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- QR اختصاصی منو -->
+<section class="section-block">
+ <div class="section-title"><h2>منوی آنلاین با یک اسکن</h2></div>
+ <div class="qr-card">
+  <strong>QR Code اختصاصی منوی اکبرجوجه بامزه</strong>
+  <img id="menuQR" alt="QR Code منوی آنلاین رستوران">
+  <p>با دوربین گوشی اسکن کنید و مستقیم وارد منوی رستوران شوید.</p>
+  <a id="menuLink" href="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/" target="_blank" rel="noopener">
+   مشاهده منوی آنلاین
+  </a>
+ </div>
+</section>
+
+<footer>اکبرجوجه بامزه ❤️</footer>
+</main>
+
 <script>
 const sections=[
  {title:"اکبرجوجه",items:[
@@ -25,8 +347,8 @@ const sections=[
  {title:"کته خورشت",items:[
   {name:"زرشک‌ پلو با مرغ (ران) ",price:750000,desc:"مرغ آغشته به زعفران؛ دانه های برنج، چون مروارید سپید، درخشان؛ و زرشک سرخ همچون یاقوت؛ حکایتی از هنر آشپزان؛"},
   {name:"زرشک‌ پلو با مرغ (سینه) ",price:800000,desc:"مرغ آغشته به زعفران؛ دانه های برنج، چون مروارید سپید، درخشان؛ و زرشک سرخ همچون یاقوت؛ حکایتی از هنر آشپزان؛"},
-  {name:"خوراک مرغ سس پز (ران)",price:580000,desc:"مرغ آغشته به زعفران؛ دانه های برنج، چون مروارید سپید، درخشان؛ و زرشک سرخ همچون یاقوت؛ حکایتی از هنر آشپزان؛"},
-  {name:"خوراک مرغ سس پز  (سینه)",price:630000,desc:"مرغ آغشته به زعفران؛ دانه های برنج، چون مروارید سپید، درخشان؛ و زرشک سرخ همچون یاقوت؛ حکایتی از هنر آشپزان؛"},
+  {name:"خوراک مرغ سس پز (ران)",price:580000,desc:"مرغی نازپرورده در آغوش سسی خوش‌عطر و دلنشین؛ آرام‌پخته تا مغزش نرم و جانش آبدار گردد؛ لقمه‌ای از جنس عطر و طعم."},
+  {name:"خوراک مرغ سس پز  (سینه)",price:630000,desc:"مرغی نازپرورده در آغوش سسی خوش‌عطر و دلنشین؛ آرام‌پخته تا مغزش نرم و جانش آبدار گردد؛ لقمه‌ای از جنس عطر و طعم."},
   {name:" خورشت فسنجان مرغ (ران)   ",rice:910000,noRice:740000,desc:"طعام صبر و حوصله؛ صبری از دل شب های بلند و همنشینی انار و گردو که در سکوت جان گرفته"},
   {name:"خورشت فسنجان مرغ (سینه) ",rice:960000,noRice:790000,desc:"طعام صبر و حوصله؛ صبری از دل شب های بلند و همنشینی انار و گردو که در سکوت جان گرفته"},
   {name:"خورشت فسنجان  گوشت",rice:940000,noRice:770000,desc:"رنگ سیاه فام تو، نشان پختگی و کمال؛ و طعم تو... گاه ترش، چون روزگار عاشقان و گاه شیرین، چون وصال یاران"},
@@ -34,23 +356,23 @@ const sections=[
   {name:"خورشت قیمه سیب‌زمینی",rice:790000,noRice:620000,desc:"گوشت به تیغ سر آشپز افتاد؛ لپه جوشید و لیمو خروشید..‌. و خورشت شاهانه پدید آمد"}
  ]},
  {title:"کته ماهی",items:[
- {name:"ماهی کبابی",rice:1290000,noRice:1120000,desc:"ز آتشِ نرم پخته و به بویِ خوش آراسته، نعمتی‌ از خوانِ دریا "},
- {name:"ماهی کبابی سیخی",rice:1290000,noRice:1120000,desc:"یادگار نعمت دریا؛ و هنر آشپزان در به سیخ کشیدن"},
- {name:"ماهی سوخاری",rice:1340000,noRice:1170000,desc:"به جامه‌ای زرّین از برشتگی آراسته، چون گوهری بر سر سفره؛ بیرونش ترد و دلپذیر و درونش نرم و لطیف"}
-]},
+  {name:"ماهی کبابی",rice:1290000,noRice:1120000,desc:"ز آتشِ نرم پخته و به بویِ خوش آراسته، نعمتی‌ از خوانِ دریا "},
+  {name:"ماهی کبابی سیخی",rice:1290000,noRice:1120000,desc:"یادگار نعمت دریا؛ و هنر آشپزان در به سیخ کشیدن"},
+  {name:"ماهی سوخاری",rice:1340000,noRice:1170000,desc:"به جامه‌ای زرّین از برشتگی آراسته، چون گوهری بر سر سفره؛ بیرونش ترد و دلپذیر و درونش نرم و لطیف"}
+ ]},
  {title:"کته کباب",items:[
- {name:"جوجه کباب",rice:650000,noRice:480000,desc:"جایی میان سادگی و شکوه؛  در زعفران آرمیده، بر آتش بالغ شده و در سفره جاودانه"},
- {name:"کباب کوبیده",rice:750000,noRice:580000,desc:"طعامی نامدار و دل فروز  آمیخته از گوشت نغز و پیاز خوشبو نشسته بر سیخ آهنین چون سپاهی آراسته"},
- {name:"کباب چنجه مخصوص",rice:1900000,noRice:1730000},
- {name:"کباب ترش مخصوص",rice:1900000,noRice:1730000},
- {name:"کباب کوبیده مخصوص",rice:1050000,noRice:880000,desc:"امیرِ کبابان و سالارِ سفره‌ها؛ که هر کجا حاضر شود، دیگر خوراک‌ها در سایهٔ او روند"},
- {name:"کباب کوبیده دو سیخ",rice:1100000,noRice:930000,desc:"چون بویِ او در هوا پراکنده گردد، صبر از دلِ گرسنگان برباید و خرد از سرِ مشتاقان. رخسارش زرین چو خورشیدِ نیمروز، و مغزش نرم و آبدار چون نعمتِ بهشتیان"},
- {name:"کباب کوبیده بازاری",rice:1150000,noRice:980000,desc:"نه زاده ی دربار؛ نه میراث اشراف. لقمه ای از دل آتش و دستان مردم بازار"},
- {name:"کباب دیگی",rice:800000,noRice:630000,desc:"سلطان مطبخ و فخر سفره ها؛ چون از دیگ بر آید، عطرش دل برباید؛ و چون بر کام نشیند، حلاوتش یاد روزگاران دراز بر جای گذارد"},
- {name:"جوجه کباب مخصوص",rice:850000,noRice:680000,desc:"زعفران بر اندامِ تو همچون خلعتِ شاهانه نشسته و دودِ خوش‌عطرِ آتش بر تو چون بخورِ مجلسِ پادشاهان جلوه‌گر گشته"},
- {name:"جوجه کباب ترش",rice:900000,noRice:730000,desc:"از دل جنگل های بارانی گیلان، کبابی بر آمده از انار و گردو، که با آتش سخن گفته است"},
- {name:"کباب وزیری",rice:1100000,noRice:930000,desc:"در بارگاه ذائقه؛ لقمه و جوجه، وزیر طعم هاست"},
- {name:"خوراک بال و ماهیچه",price:600000,desc:"یک پرس"}
+  {name:"جوجه کباب",rice:650000,noRice:480000,desc:"جایی میان سادگی و شکوه؛  در زعفران آرمیده، بر آتش بالغ شده و در سفره جاودانه"},
+  {name:"کباب کوبیده",rice:750000,noRice:580000,desc:"طعامی نامدار و دل فروز  آمیخته از گوشت نغز و پیاز خوشبو نشسته بر سیخ آهنین چون سپاهی آراسته"},
+  {name:"کباب چنجه مخصوص",rice:1900000,noRice:1730000},
+  {name:"کباب ترش مخصوص",rice:1900000,noRice:1730000},
+  {name:"کباب کوبیده مخصوص",rice:1050000,noRice:880000,desc:"امیرِ کبابان و سالارِ سفره‌ها؛ که هر کجا حاضر شود، دیگر خوراک‌ها در سایهٔ او روند"},
+  {name:"کباب کوبیده دو سیخ",rice:1100000,noRice:930000,desc:"چون بویِ او در هوا پراکنده گردد، صبر از دلِ گرسنگان برباید و خرد از سرِ مشتاقان. رخسارش زرین چو خورشیدِ نیمروز، و مغزش نرم و آبدار چون نعمتِ بهشتیان"},
+  {name:"کباب کوبیده بازاری",rice:1150000,noRice:980000,desc:"نه زاده ی دربار؛ نه میراث اشراف. لقمه ای از دل آتش و دستان مردم بازار"},
+  {name:"کباب دیگی",rice:800000,noRice:630000,desc:"سلطان مطبخ و فخر سفره ها؛ چون از دیگ بر آید، عطرش دل برباید؛ و چون بر کام نشیند، حلاوتش یاد روزگاران دراز بر جای گذارد"},
+  {name:"جوجه کباب مخصوص",rice:850000,noRice:680000,desc:"زعفران بر اندامِ تو همچون خلعتِ شاهانه نشسته و دودِ خوش‌عطرِ آتش بر تو چون بخورِ مجلسِ پادشاهان جلوه‌گر گشته"},
+  {name:"جوجه کباب ترش",rice:900000,noRice:730000,desc:"از دل جنگل های بارانی گیلان، کبابی بر آمده از انار و گردو، که با آتش سخن گفته است"},
+  {name:"کباب وزیری",rice:1100000,noRice:930000,desc:"در بارگاه ذائقه؛ لقمه و جوجه، وزیر طعم هاست"},
+  {name:"خوراک بال و ماهیچه",price:600000,desc:"یک پرس"}
  ]},
  {title:"غذاهای گیاهی",subtitle:"(بدون گوشت و برنج)",items:[
   {name:"کشک بادمجان",price:420000,desc:"روایتی ست از: بادمجانی بر آتش اجاق، نعنایی سوخته و کشکی برخواسته از دل کوزه"},
@@ -97,7 +419,7 @@ const sections=[
  ]}
 ];
 
-// عکس‌های تأییدشده
+// عکس‌های تأییدشده؛ نام فایل‌ها تغییر نکرده‌اند
 const imageMap={
  "زرشک‌ پلو با مرغ (ران)":"akbarjoojeh.webp",
  "کشک بادمجان":"fesenjan.webp",
@@ -115,49 +437,255 @@ const imageMap={
  "دوغ محلی":"doogh.webp"
 };
 
+const featured=[
+ {title:"اکبرجوجه",section:"اکبرجوجه",item:"اکبرجوجه"},
+ {title:"زرشک پلو با مرغ (سینه)",section:"کته خورشت",item:"زرشک‌ پلو با مرغ (سینه)"},
+ {title:"کته جوجه کباب مخصوص",section:"کته کباب",item:"جوجه کباب مخصوص"},
+ {title:"کته کباب کوبیده مخصوص",section:"کته کباب",item:"کباب کوبیده مخصوص"},
+ {title:"میرزا قاسمی",section:"غذاهای گیاهی",item:"میرزا قاسمی"},
+ {title:"کشک بادمجان",section:"غذاهای گیاهی",item:"کشک بادمجان"},
+ {title:"سوپ جو زعفرانی",section:"سوپ و آش",item:"سوپ زعفرانی"},
+ {title:"آش رشته مخصوص",section:"سوپ و آش",item:"آش رشته مخصوص"},
+ {title:"سالاد فصل",section:"سالاد",item:"سالاد فصل"},
+ {title:"ماست دلار",section:"پیش‌غذا",item:"ماست دلار"},
+ {title:"ماست بورانی",section:"پیش‌غذا",item:"ماست بورانی"},
+ {title:"دوغ محلی",section:"نوشیدنی",item:"دوغ محلی"}
+];
+
+const exclusive=[
+ "کته کوبیده بازاری با کته سماق",
+ "کته فسنجان گوشت",
+ "کته کباب چنجه محلی",
+ "کته ماهی قزل‌آلا کبابی با کته سبزی",
+ "سالاد مخصوص بامزه",
+ "کته گوجه"
+];
+
+// نشان‌ها فقط پس از تأیید نام غذا در این فهرست‌ها نمایش داده می‌شوند.
+const popularItems=[];
+const bestSellerItems=[];
+const newItems=[];
+
 const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
+const normalize=s=>(s||"").normalize("NFC").replace(/\s+/g," ").trim();
+const allItems=sections.flatMap((section,index)=>
+ section.items.map(item=>({...item,sectionTitle:section.title,sectionIndex:index}))
+);
+
+function findItem(sectionName,itemName){
+ return allItems.find(x=>
+  x.sectionTitle===sectionName && normalize(x.name)===normalize(itemName)
+ );
+}
+
+function getImage(item){
+ return imageMap[normalize(item.name)]||"";
+}
+
+function priceMarkup(item,sectionTitle){
+ if(item.rice!==undefined){
+  const riceLabel=sectionTitle==="کته ماهی"?"با برنج":"با کته";
+  return `<div class="price">${money(item.rice)}<small>${riceLabel}</small></div>
+          <div class="price">${money(item.noRice)}<small>خوراک</small></div>`;
+ }
+ if(item.price!==undefined)return `<div class="price">${money(item.price)}</div>`;
+ return `<div class="price">قیمت روز</div>`;
+}
+
+function getBadges(item){
+ const key=normalize(item.name);
+ let html="";
+ if(popularItems.map(normalize).includes(key))html+='<span class="badge popular">⭐ محبوب</span>';
+ if(bestSellerItems.map(normalize).includes(key))html+='<span class="badge best">🔥 پرفروش</span>';
+ if(newItems.map(normalize).includes(key))html+='<span class="badge new">🆕 جدید</span>';
+ return html;
+}
+
 let active=0;
-const tabs=document.getElementById('tabs');
-const items=document.getElementById('items');
-const sectionName=document.getElementById('sectionName');
+let currentFilter="همه";
+let favoriteMode=false;
+let favorites=[];
 
-function render(){
- tabs.innerHTML='';
- sections.forEach((s,i)=>{
-  const b=document.createElement('button');
-  b.textContent=s.title;
-  b.className=i===active?'active':'';
-  b.onclick=()=>{active=i;render()};
-  tabs.appendChild(b);
- });
- const s=sections[active];
- sectionName.innerHTML=s.subtitle?`${s.title} <small>${s.subtitle}</small>`:s.title;
- items.innerHTML='';
- s.items.forEach(it=>{
-  const card=document.createElement('article');
-  card.className='item';
-  const src=imageMap[it.name.trim()];
-  let price='';
-  if(it.rice!==undefined){
-   const riceLabel=s.title==='کته ماهی'?'با برنج':'با کته';
-   price=`<div class="price">${money(it.rice)}<small>${riceLabel}</small></div><div class="price">${money(it.noRice)}<small>خوراک</small></div>`;
-  }
-  else if(it.price!==undefined){
-   price=`<div class="price">${money(it.price)}</div>`;
-  }
-  else{
-   price='<div class="price">قیمت روز</div>';
-  }
+try{
+ favorites=JSON.parse(localStorage.getItem("bamzehFavorites")||"[]");
+ if(!Array.isArray(favorites))favorites=[];
+}catch(e){favorites=[];}
 
-  const photo=src
-   ? `<img class="item-photo" src="${src}" alt="${it.name.trim()}" loading="lazy" onerror="this.style.display='none'">`
-   : '';
+const tabs=document.getElementById("tabs");
+const itemsContainer=document.getElementById("items");
+const sectionName=document.getElementById("sectionName");
+const searchInput=document.getElementById("searchInput");
 
-  card.innerHTML=`${photo}<div class="item-body"><div class="item-top"><div><div class="name">${it.name}</div>${it.desc?`<div class="desc">${it.desc.replace(/\n/g,'<br>')}</div>`:''}</div><div class="price-wrap">${price}</div></div></div>`;
-  items.appendChild(card);
+function saveFavorites(){
+ try{localStorage.setItem("bamzehFavorites",JSON.stringify(favorites));}
+ catch(e){}
+}
+
+function toggleFavorite(itemName){
+ const key=normalize(itemName);
+ if(favorites.includes(key))favorites=favorites.filter(x=>x!==key);
+ else favorites.push(key);
+ saveFavorites();
+ render();
+}
+
+function categoryType(title){
+ if(title==="غذاهای گیاهی")return "گیاهی";
+ if(title==="سوپ و آش")return "سوپ و آش";
+ if(title==="سالاد")return "سالاد";
+ if(title==="پیش‌غذا"||title==="سرویس کامل")return "پیش‌غذا";
+ if(title==="نوشیدنی")return "نوشیدنی";
+ return "اصلی";
+}
+
+function renderTabs(){
+ tabs.innerHTML="";
+ sections.forEach((section,index)=>{
+  const button=document.createElement("button");
+  button.textContent=section.title;
+  button.className=index===active?"active":"";
+  button.onclick=()=>{
+   active=index;
+   currentFilter="همه";
+   favoriteMode=false;
+   document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+   document.querySelector('[data-filter="همه"]').classList.add("active");
+   searchInput.value="";
+   render();
+  };
+  tabs.appendChild(button);
  });
 }
+
+function cardHTML(item){
+ const key=normalize(item.name);
+ const src=getImage(item);
+ const favorite=favorites.includes(key);
+ const photo=src?`<img class="item-photo" src="${src}" alt="${key}" loading="lazy" onerror="this.style.display='none'">`:"";
+ const badges=getBadges(item);
+
+ return `<article class="item">
+  ${photo}
+  <div class="item-body">
+   <div class="item-top">
+    <div style="flex:1;min-width:0">
+     <div class="name">${key}</div>
+     ${item.desc?`<div class="desc">${item.desc.replace(/\n/g,"<br>")}</div>`:""}
+     ${badges?`<div class="badges">${badges}</div>`:""}
+    </div>
+    <button class="favorite ${favorite?"active":""}" aria-label="افزودن به علاقه‌مندی‌ها" onclick="toggleFavorite(${JSON.stringify(key)})">${favorite?"♥":"♡"}</button>
+    <div class="price-wrap">${priceMarkup(item,item.sectionTitle)}</div>
+   </div>
+  </div>
+ </article>`;
+}
+
+function renderMenu(){
+ const query=normalize(searchInput.value).toLocaleLowerCase();
+ let list=[];
+
+ const searching=query.length>0;
+ const filtering=currentFilter!=="همه";
+ const showingFavorites=favoriteMode||currentFilter==="علاقه‌مندی‌ها";
+
+ if(searching||filtering||showingFavorites){
+  list=allItems.filter(item=>{
+   const matchesSearch=!searching||
+    normalize(item.name).toLocaleLowerCase().includes(query)||
+    normalize(item.desc).toLocaleLowerCase().includes(query);
+
+   const matchesFilter=currentFilter==="همه"||
+    currentFilter==="علاقه‌مندی‌ها"||
+    categoryType(item.sectionTitle)===currentFilter;
+
+   const matchesFavorite=!showingFavorites||favorites.includes(normalize(item.name));
+   return matchesSearch&&matchesFilter&&matchesFavorite;
+  });
+  sectionName.textContent=showingFavorites?"علاقه‌مندی‌های شما":
+   searching?"نتایج جست‌وجو":
+   currentFilter==="همه"?"همه غذاها":currentFilter;
+ }else{
+  const section=sections[active];
+  list=section.items.map(item=>({...item,sectionTitle:section.title}));
+  sectionName.innerHTML=section.subtitle?
+   `${section.title} <small>${section.subtitle}</small>`:section.title;
+ }
+
+ itemsContainer.innerHTML=list.length?
+  list.map(cardHTML).join(""):
+  '<div class="empty">موردی پیدا نشد. نام دیگری را جست‌وجو کنید.</div>';
+
+ renderTabs();
+}
+
+function renderFeatured(){
+ const grid=document.getElementById("featuredGrid");
+ grid.innerHTML=featured.map(entry=>{
+  const item=findItem(entry.section,entry.item);
+  if(!item)return "";
+  const src=getImage(item);
+  const photo=src?`<img src="${src}" alt="${entry.title}" loading="lazy" onerror="this.style.display='none'">`:"";
+  let price="";
+  if(item.rice!==undefined)price=money(item.rice);
+  else if(item.price!==undefined)price=money(item.price);
+
+  return `<div class="featured-card" onclick="goToItem(${JSON.stringify(entry.section)},${JSON.stringify(entry.item)})">
+   ${photo}
+   <div class="featured-content">
+    <div class="featured-name">${entry.title}</div>
+    ${price?`<div class="featured-price">${price}</div>`:""}
+    <div class="featured-link">مشاهده در منوی اصلی ←</div>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function renderExclusive(){
+ document.getElementById("exclusiveGrid").innerHTML=exclusive.map(name=>
+  `<article class="exclusive-card">
+   <span class="badge special">اختصاصی بامزه</span>
+   <h3>${name}</h3>
+   <p>برای اطلاع از قیمت و موجودی، با رستوران تماس بگیرید.</p>
+  </article>`
+ ).join("");
+}
+
+function goToItem(sectionName,itemName){
+ const index=sections.findIndex(x=>x.title===sectionName);
+ if(index<0)return;
+ active=index;currentFilter="همه";favoriteMode=false;
+ searchInput.value="";
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ document.querySelector('[data-filter="همه"]').classList.add("active");
+ render();
+ document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+
+document.querySelectorAll(".filters button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentFilter=button.dataset.filter;
+  favoriteMode=currentFilter==="علاقه‌مندی‌ها";
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderMenu();
+ });
+});
+
+searchInput.addEventListener("input",renderMenu);
+
+function render(){
+ renderFeatured();
+ renderExclusive();
+ renderMenu();
+}
+
 render();
+
+// QR اختصاصی منوی آنلاین
+const menuUrl="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";
+document.getElementById("menuQR").src=
+ "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(menuUrl);
+document.getElementById("menuLink").href=menuUrl;
 </script>
 </body>
 </html>
