@@ -112,8 +112,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 .qty-controls span{font-weight:bold;font-size:13px;min-width:16px;text-align:center}
 .cart-remove{border:0;background:transparent;color:#b52d2d;font-size:11px;padding:4px}
 .cart-total{display:flex;justify-content:space-between;align-items:center;padding:15px 0;font-size:16px;font-weight:900;color:var(--red)}
-.cart-actions{display:flex;gap:8px}
+.cart-actions{display:flex;gap:8px;flex-wrap:wrap}
 .cart-clear{flex:1;border:1px solid #e4bdb2;background:white;color:#a52d22;border-radius:11px;padding:10px;font-size:12px;font-weight:bold}
+.cart-share{flex:1;border:1px solid #f0c18e;background:#fff2df;color:#9a4b16;border-radius:11px;padding:10px;font-size:12px;font-weight:bold}
 .cart-next{flex:1;border:0;background:var(--red);color:white;border-radius:11px;padding:10px;font-size:12px;font-weight:bold}
 .cart-note{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0}
 @media(min-width:600px){
@@ -218,13 +219,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 <footer>اکبرجوجه بامزه ❤️</footer>
 </main>
 
-<!-- دکمه شناور سبد خرید -->
 <button class="cart-float" id="cartFloat" onclick="openCart()">
  <span>🛒 سبد خرید <small id="cartFloatTotal">سبد شما خالی است</small></span>
  <span class="cart-count" id="cartCount">۰</span>
 </button>
 
-<!-- پنجره سبد خرید -->
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()">
  <div class="cart-panel" onclick="event.stopPropagation()">
   <div class="cart-head">
@@ -238,9 +237,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
   </div>
   <div class="cart-actions">
    <button class="cart-clear" onclick="clearCart()">خالی کردن سبد</button>
+   <button class="cart-share" onclick="shareCart()">📤 اشتراک‌گذاری</button>
    <button class="cart-next" onclick="showCheckoutMessage()">ادامه و ثبت سفارش</button>
   </div>
-  <p class="cart-note">با انتخاب ادامه، سفارش شما در واتساپ رستوران آماده ارسال می‌شود.</p>
+  <p class="cart-note">با اشتراک‌گذاری، فهرست خرید را برای دیگران بفرستید. برای ثبت سفارش نهایی، گزینه ادامه را بزنید.</p>
  </div>
 </div>
 
@@ -662,6 +662,50 @@ function openCart(){
 function closeCart(){
  document.getElementById("cartOverlay").classList.remove("open");
  document.body.style.overflow="";
+}
+
+/* اشتراک‌گذاری سبد خرید */
+async function shareCart(){
+ if(!cart.length){
+  alert("سبد خرید خالی است!");
+  return;
+ }
+
+ const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+ const orderLines=cart.map((item,index)=>
+  (index+1)+"- "+item.name+" ("+item.option+")"+
+  "\nتعداد: "+item.qty+
+  "\nقیمت واحد: "+money(item.price)+
+  "\nجمع: "+money(item.price*item.qty)
+ ).join("\n\n");
+
+ const message=
+ "🍽️ سبد خرید از اکبرجوجه بامزه\n"+
+ "━━━━━━━━━━━━━━\n"+
+ orderLines+
+ "\n\n━━━━━━━━━━━━━━\n"+
+ "💰 مبلغ کل: "+money(total)+
+ "\n\n🛍️ مشاهده منو و ثبت سفارش:\n"+
+ "https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";
+
+ try{
+  if(navigator.share){
+   await navigator.share({
+    title:"سبد خرید اکبرجوجه بامزه",
+    text:message
+   });
+  }else if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(message);
+   alert("متن سبد خرید کپی شد. حالا می‌توانید آن را در بله یا برنامه دلخواه ارسال کنید.");
+  }else{
+   prompt("متن سبد خرید را کپی کنید:",message);
+  }
+ }catch(error){
+  if(error.name!=="AbortError"){
+   prompt("متن سبد خرید را کپی کنید:",message);
+  }
+ }
 }
 
 /* ثبت سفارش و ارسال به واتساپ */
