@@ -10,7 +10,7 @@
 :root{--red:#c62828;--orange:#f36b21;--yellow:#ffc928;--ink:#292321;--muted:#756d68;--cream:#fffaf1;--card:#fff;--line:#f0e5d9;--green:#27834d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8;padding-bottom:85px}
 button,input{font:inherit}
 button{cursor:pointer}
 header{background:linear-gradient(120deg,var(--red),var(--orange));color:white;padding:24px 16px 20px;text-align:center;border-radius:0 0 26px 26px;box-shadow:0 5px 18px #8b271b25}
@@ -48,7 +48,10 @@ header p{margin:2px 0 0;color:#fff5df;font-size:13px}
 .badge.new{background:#e5f5e9;color:#247943}
 .favorite{border:1px solid #f0d8d4;background:#fff;color:#b7a19b;border-radius:50%;width:34px;height:34px;font-size:19px;flex-shrink:0;line-height:1}
 .favorite.active{color:#d62945;background:#fff0f2;border-color:#d62945}
-.item-heading{display:flex;justify-content:space-between;gap:8px}
+.add-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.add-cart{border:0;border-radius:10px;background:#fff0e7;color:#a33a1c;padding:8px 12px;font-size:12px;font-weight:bold;flex:1;min-width:120px}
+.add-cart:hover{background:#ffe0d0}
+.add-cart.single{background:var(--red);color:white}
 .empty{padding:22px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:thin}
 .tabs button{white-space:nowrap;border:1px solid #f0c9a8;background:#fff;border-radius:999px;padding:8px 14px;color:#6c3b2d;font-size:13px}
@@ -88,6 +91,31 @@ header p{margin:2px 0 0;color:#fff5df;font-size:13px}
 .qr-card a{color:var(--red);font-size:12px}
 footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 .hidden{display:none!important}
+
+/* سبد خرید شناور */
+.cart-float{position:fixed;bottom:14px;left:14px;right:14px;z-index:1000;max-width:520px;margin:auto;border:0;border-radius:16px;padding:12px 17px;background:linear-gradient(110deg,var(--red),var(--orange));color:white;box-shadow:0 5px 22px #70251f55;display:flex;align-items:center;justify-content:space-between;font-weight:bold}
+.cart-float small{display:block;font-size:11px;font-weight:normal;color:#fff2df}
+.cart-count{background:var(--yellow);color:#542015;border-radius:30px;min-width:28px;height:28px;padding:2px 8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.cart-overlay{position:fixed;inset:0;background:#21151199;z-index:1100;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.cart-overlay.open{display:flex}
+.cart-panel{width:100%;max-width:600px;max-height:85vh;background:var(--cream);border-radius:22px 22px 14px 14px;padding:17px;overflow-y:auto;box-shadow:0 8px 35px #0004}
+.cart-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cart-head h2{font-size:18px;color:var(--red);margin:0}
+.cart-close{border:0;background:#f4e5dc;border-radius:50%;width:35px;height:35px;font-size:20px;color:#754333}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-info{flex:1;min-width:0}
+.cart-item-name{font-size:13px;font-weight:bold}
+.cart-item-option{font-size:11px;color:var(--muted)}
+.cart-item-price{font-size:12px;color:var(--red);font-weight:bold}
+.qty-controls{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.qty-controls button{border:0;background:#ffe6d8;color:#9c321b;width:29px;height:29px;border-radius:9px;font-weight:bold;font-size:17px}
+.qty-controls span{font-weight:bold;font-size:13px;min-width:16px;text-align:center}
+.cart-remove{border:0;background:transparent;color:#b52d2d;font-size:11px;padding:4px}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:15px 0;font-size:16px;font-weight:900;color:var(--red)}
+.cart-actions{display:flex;gap:8px}
+.cart-clear{flex:1;border:1px solid #e4bdb2;background:white;color:#a52d22;border-radius:11px;padding:10px;font-size:12px;font-weight:bold}
+.cart-next{flex:1;border:0;background:var(--red);color:white;border-radius:11px;padding:10px;font-size:12px;font-weight:bold}
+.cart-note{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0}
 @media(min-width:600px){
  .items{grid-template-columns:1fr 1fr}
  .wrap{padding-top:22px}
@@ -96,6 +124,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
  .featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .exclusive-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .hero-collage img{height:105px}
+ .cart-overlay{align-items:center}
+ .cart-panel{border-radius:20px}
 }
 </style>
 </head>
@@ -187,6 +217,32 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 </section>
 <footer>اکبرجوجه بامزه ❤️</footer>
 </main>
+
+<!-- دکمه شناور سبد خرید -->
+<button class="cart-float" id="cartFloat" onclick="openCart()">
+ <span>🛒 سبد خرید <small id="cartFloatTotal">سبد شما خالی است</small></span>
+ <span class="cart-count" id="cartCount">۰</span>
+</button>
+
+<!-- پنجره سبد خرید -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()">
+ <div class="cart-panel" onclick="event.stopPropagation()">
+  <div class="cart-head">
+   <h2>🛒 سبد خرید شما</h2>
+   <button class="cart-close" onclick="closeCart()" aria-label="بستن">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-total">
+   <span>مبلغ قابل پرداخت:</span>
+   <span id="cartTotal">۰ تومان</span>
+  </div>
+  <div class="cart-actions">
+   <button class="cart-clear" onclick="clearCart()">خالی کردن سبد</button>
+   <button class="cart-next" onclick="showCheckoutMessage()">ادامه و ثبت سفارش</button>
+  </div>
+  <p class="cart-note">ثبت و ارسال نهایی سفارش در مرحله بعد به منو اضافه می‌شود.</p>
+ </div>
+</div>
 
 <script>
 const sections=[
@@ -397,6 +453,22 @@ function renderTabs(){
  });
 }
 
+function addButtonsHTML(item){
+ const key=normalize(item.name);
+ const safeKey=encodeURIComponent(key);
+ if(item.rice!==undefined){
+  const riceLabel=item.sectionTitle==="کته ماهی"?"با برنج":"با کته";
+  return `<div class="add-options">
+   <button class="add-cart" onclick="addToCart(decodeURIComponent('${safeKey}'),'${riceLabel}',${item.rice})">➕ افزودن ${riceLabel}</button>
+   <button class="add-cart" onclick="addToCart(decodeURIComponent('${safeKey}'),'خوراک',${item.noRice})">➕ افزودن خوراک</button>
+  </div>`;
+ }
+ if(item.price!==undefined){
+  return `<div class="add-options"><button class="add-cart single" onclick="addToCart(decodeURIComponent('${safeKey}'),'یک پرس',${item.price})">🛒 افزودن به سبد خرید</button></div>`;
+ }
+ return "";
+}
+
 function cardHTML(item){
  const key=normalize(item.name);
  const src=getImage(item);
@@ -417,6 +489,7 @@ function cardHTML(item){
     <button class="favorite ${favorite?"active":""}" aria-label="افزودن به علاقه‌مندی‌ها" onclick="toggleFavorite(decodeURIComponent('${safeKey}'))">${favorite?"♥":"♡"}</button>
     <div class="price-wrap">${priceMarkup(item,item.sectionTitle)}</div>
    </div>
+   ${addButtonsHTML(item)}
   </div>
  </article>`;
 }
@@ -503,12 +576,105 @@ document.querySelectorAll(".filters button").forEach(button=>{
 
 searchInput.addEventListener("input",renderMenu);
 
+/* منطق سبد خرید */
+let cart=[];
+try{
+ const savedCart=JSON.parse(localStorage.getItem("bamzehCart")||"[]");
+ if(Array.isArray(savedCart))cart=savedCart;
+}catch(e){cart=[];}
+
+function saveCart(){
+ try{localStorage.setItem("bamzehCart",JSON.stringify(cart));}
+ catch(e){}
+}
+
+function addToCart(name,option,price){
+ const key=normalize(name)+"|"+option;
+ const existing=cart.find(x=>x.id===key);
+ if(existing)existing.qty++;
+ else cart.push({id:key,name:normalize(name),option:option,price:Number(price),qty:1});
+ saveCart();
+ renderCart();
+ const float=document.getElementById("cartFloat");
+ float.animate([{transform:"scale(1)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:250});
+}
+
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ saveCart();
+ renderCart();
+}
+
+function removeCartItem(id){
+ cart=cart.filter(x=>x.id!==id);
+ saveCart();
+ renderCart();
+}
+
+function clearCart(){
+ if(!cart.length)return;
+ if(!confirm("سبد خرید کاملاً خالی شود؟"))return;
+ cart=[];
+ saveCart();
+ renderCart();
+}
+
+function renderCart(){
+ const container=document.getElementById("cartItems");
+ const count=cart.reduce((sum,item)=>sum+item.qty,0);
+ const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+ document.getElementById("cartCount").textContent=new Intl.NumberFormat("fa-IR").format(count);
+ document.getElementById("cartFloatTotal").textContent=cart.length?money(total):"سبد شما خالی است";
+ document.getElementById("cartTotal").textContent=money(total);
+
+ if(!cart.length){
+  container.innerHTML='<div class="empty" style="margin-top:15px">سبد خریدت هنوز خالیه! 🍽️<br>از منو غذای موردعلاقه‌ات رو انتخاب کن.</div>';
+  return;
+ }
+
+ container.innerHTML=cart.map(item=>{
+  const safeId=encodeURIComponent(item.id);
+  return `<div class="cart-row">
+   <div class="cart-info">
+    <div class="cart-item-name">${item.name}</div>
+    <div class="cart-item-option">${item.option} · ${money(item.price)}</div>
+    <div class="cart-item-price">${money(item.price*item.qty)}</div>
+    <button class="cart-remove" onclick="removeCartItem(decodeURIComponent('${safeId}'))">حذف از سبد</button>
+   </div>
+   <div class="qty-controls">
+    <button onclick="changeQty(decodeURIComponent('${safeId}'),1)">+</button>
+    <span>${new Intl.NumberFormat("fa-IR").format(item.qty)}</span>
+    <button onclick="changeQty(decodeURIComponent('${safeId}'),-1)">−</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function openCart(){
+ document.getElementById("cartOverlay").classList.add("open");
+ document.body.style.overflow="hidden";
+ renderCart();
+}
+
+function closeCart(){
+ document.getElementById("cartOverlay").classList.remove("open");
+ document.body.style.overflow="";
+}
+
+function showCheckoutMessage(){
+ alert("سبد خرید آماده است! ثبت و ارسال سفارش در مرحله بعد به منوی بامزه اضافه می‌شود. ❤️");
+}
+
 function render(){
  renderFeatured();
  renderExclusive();
  renderMenu();
 }
 render();
+renderCart();
 
 const menuUrl="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";
 document.getElementById("menuQR").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(menuUrl);
