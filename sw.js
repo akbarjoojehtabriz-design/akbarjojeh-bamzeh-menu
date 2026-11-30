@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "bamzeh-menu-v2";
+const CACHE_NAME = "bamzeh-menu-v3";
 
 const APP_SHELL = [
   "./",
