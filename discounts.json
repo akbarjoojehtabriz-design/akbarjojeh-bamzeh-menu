@@ -1,5 +1,13 @@
-
 {
-  "discounts": [],
-  "couponCodes": []
+  "couponCodes": [],
+  "discounts": [
+    {
+      "startDate": "2026-12-01",
+      "active": true,
+      "name": "تست آزمایشی",
+      "endDate": "2026-12-02",
+      "id": "d179613359308751",
+      "percent": 1
+    }
+  ]
 }
