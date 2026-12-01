@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت | اکبرجوجه بامزه</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f5f2eb;color:#29251f;font-family:Tahoma,Arial,sans-serif}
+main{max-width:760px;margin:auto}
+header,.panel{background:white;border-radius:16px;padding:20px;margin-bottom:16px}
+h1{font-size:23px;margin:0 0 8px;color:#7b281d}
+h2{font-size:18px;margin-top:0}
+p{font-size:13px;line-height:2;color:#666}
+label{display:block;font-size:13px;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;font:inherit;background:white}
+button{border:0;border-radius:9px;padding:12px 16px;font:inherit;cursor:pointer}
+.primary{background:#7b281d;color:white}
+.secondary{background:#eee;color:#333}
+.danger{background:#fae8e5;color:#a52a20;padding:8px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{border:1px solid #eee;padding:12px;border-radius:10px;margin:10px 0}
+.item strong{display:block;margin-bottom:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+small{color:#777}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>پنل مدیریت اکبرجوجه بامزه</h1>
+<p>مدیریت تخفیف غذاها و کدهای تخفیف</p>
+<button class="secondary" onclick="loadData()">بارگذاری مجدد اطلاعات</button>
+</header>
+
+<section class="panel">
+<h2>ثبت تخفیف غذا</h2>
+<form id="discountForm">
+<label>نام دقیق غذا</label>
+<input id="foodName" required placeholder="مثلاً جوجه کباب">
+<div class="grid">
+<div>
+<label>نوع تخفیف</label>
+<select id="discountType">
+<option value="percent">درصدی</option>
+<option value="amount">مبلغ ثابت (تومان)</option>
+</select>
+</div>
+<div>
+<label>مقدار تخفیف</label>
+<input id="discountValue" type="number" min="1" required>
+</div>
+<div>
+<label>شروع تخفیف</label>
+<input id="startDate" type="date">
+</div>
+<div>
+<label>پایان تخفیف</label>
+<input id="endDate" type="date">
+</div>
+</div>
+<label><input id="discountActive" type="checkbox" checked style="width:auto"> تخفیف فعال باشد</label>
+<div class="actions">
+<button class="primary" type="submit">افزودن تخفیف</button>
+</div>
+</form>
+</section>
+
+<section class="panel">
+<h2>تخفیف‌های ثبت‌شده</h2>
+<div id="discountList">در حال بارگذاری...</div>
+</section>
+
+<section class="panel">
+<h2>ساخت کد تخفیف</h2>
+<form id="couponForm">
+<label>کد تخفیف</label>
+<input id="couponCode" required placeholder="مثلاً BAMZEH10">
+<div class="grid">
+<div>
+<label>نوع تخفیف</label>
+<select id="couponType">
+<option value="percent">درصدی</option>
+<option value="amount">مبلغ ثابت (تومان)</option>
+</select>
+</div>
+<div>
+<label>مقدار تخفیف</label>
+<input id="couponValue" type="number" min="1" required>
+</div>
+</div>
+<label>تاریخ انقضا</label>
+<input id="couponExpiry" type="date">
+<label><input id="couponActive" type="checkbox" checked style="width:auto"> کد فعال باشد</label>
+<div class="actions">
+<button class="primary" type="submit">افزودن کد تخفیف</button>
+</div>
+</form>
+</section>
+
+<section class="panel">
+<h2>کدهای تخفیف</h2>
+<div id="couponList">در حال بارگذاری...</div>
+</section>
+
+<section class="panel">
+<h2>ذخیره تنظیمات</h2>
+<p>پس از انجام تغییرات، فایل JSON را دریافت کن و در GitHub جایگزین فایل قبلی discounts.json کن.</p>
+<button class="primary" onclick="downloadData()">دریافت فایل discounts.json</button>
+<p id="status">آماده</p>
+</section>
+</main>
+
+<script>
+let data={discounts:[],couponCodes:[]};
+
+async function loadData(){
+  try{
+    const response=await fetch('./discounts.json?time='+Date.now());
+    if(!response.ok) throw new Error();
+    const loaded=await response.json();
+    data={
+      discounts:Array.isArray(loaded.discounts)?loaded.discounts:[],
+      couponCodes:Array.isArray(loaded.couponCodes)?loaded.couponCodes:[]
+    };
+    render();
+    statusText('اطلاعات بارگذاری شد');
+  }catch(e){
+    statusText('بارگذاری فایل ناموفق بود؛ اطلاعات جدید را می‌توانی ثبت کنی.');
+    render();
+  }
+}
+
+function statusText(message){
+  document.getElementById('status').textContent=message;
+}
+
+function render(){
+  document.getElementById('discountList').innerHTML=data.discounts.length
+    ? data.discounts.map((x,i)=>`
+      <div class="item">
+        <strong>${safe(x.item)}</strong>
+        <small>${x.type==='percent'?'درصد':'تومان'}: ${safe(x.value)} | ${x.active?'فعال':'غیرفعال'}</small>
+        <div class="actions">
+          <button class="secondary" onclick="toggleItem('discounts',${i})">تغییر وضعیت</button>
+          <button class="danger" onclick="removeItem('discounts',${i})">حذف</button>
+        </div>
+      </div>`).join('')
+    : '<p>هنوز تخفیفی ثبت نشده است.</p>';
+
+  document.getElementById('couponList').innerHTML=data.couponCodes.length
+    ? data.couponCodes.map((x,i)=>`
+      <div class="item">
+        <strong>${safe(x.code)}</strong>
+        <small>${x.type==='percent'?'درصد':'تومان'}: ${safe(x.value)} | ${x.active?'فعال':'غیرفعال'}</small>
+        <div class="actions">
+          <button class="secondary" onclick="toggleItem('couponCodes',${i})">تغییر وضعیت</button>
+          <button class="danger" onclick="removeItem('couponCodes',${i})">حذف</button>
+        </div>
+      </div>`).join('')
+    : '<p>هنوز کدی ثبت نشده است.</p>';
+}
+
+function safe(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+document.getElementById('discountForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const value=Number(document.getElementById('discountValue').value);
+  const type=document.getElementById('discountType').value;
+  if(type==='percent'&&value>100){alert('درصد تخفیف نمی‌تواند بیشتر از ۱۰۰ باشد.');return;}
+  data.discounts.push({
+    item:document.getElementById('foodName').value.trim(),
+    type,
+    value,
+    startDate:document.getElementById('startDate').value,
+    endDate:document.getElementById('endDate').value,
+    active:document.getElementById('discountActive').checked
+  });
+  e.target.reset();
+  document.getElementById('discountActive').checked=true;
+  render();
+  statusText('تخفیف اضافه شد؛ برای ذخیره نهایی فایل JSON را دریافت کن.');
+});
+
+document.getElementById('couponForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const value=Number(document.getElementById('couponValue').value);
+  const type=document.getElementById('couponType').value;
+  if(type==='percent'&&value>100){alert('درصد تخفیف نمی‌تواند بیشتر از ۱۰۰ باشد.');return;}
+  data.couponCodes.push({
+    code:document.getElementById('couponCode').value.trim().toUpperCase(),
+    type,
+    value,
+    expiryDate:document.getElementById('couponExpiry').value,
+    active:document.getElementById('couponActive').checked
+  });
+  e.target.reset();
+  document.getElementById('couponActive').checked=true;
+  render();
+  statusText('کد تخفیف اضافه شد؛ برای ذخیره نهایی فایل JSON را دریافت کن.');
+});
+
+function toggleItem(list,index){
+  data[list][index].active=!data[list][index].active;
+  render();
+}
+
+function removeItem(list,index){
+  if(confirm('این مورد حذف شود؟')){
+    data[list].splice(index,1);
+    render();
+  }
+}
+
+function downloadData(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='discounts.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  statusText('فایل آماده شد. آن را در GitHub جایگزین discounts.json کن.');
+}
+
+loadData();
+</script>
+</body>
+</html>
