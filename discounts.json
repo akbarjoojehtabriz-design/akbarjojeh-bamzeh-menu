@@ -3,10 +3,18 @@
   "discounts": [
     {
       "startDate": "2026-12-01",
+      "percent": 1,
       "active": true,
-      "name": "تست آزمایشی",
-      "endDate": "2026-12-02",
       "id": "d179613359308751",
+      "endDate": "2026-12-02",
+      "name": "تست آزمایشی"
+    },
+    {
+      "id": "d1796133599314421",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-02",
+      "name": "تست آزمایشی",
+      "active": true,
       "percent": 1
     }
   ]
