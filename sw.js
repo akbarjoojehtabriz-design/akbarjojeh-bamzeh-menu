@@ -1,4 +1,5 @@
-const CACHE_NAME = "bamzeh-menu-v3";
+
+const CACHE_NAME = "bamzeh-menu-v4";
 
 const APP_SHELL = [
   "./",
@@ -8,8 +9,10 @@ const APP_SHELL = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_SHELL))
   );
+
   self.skipWaiting();
 });
 
@@ -23,6 +26,7 @@ self.addEventListener("activate", event => {
       )
     )
   );
+
   self.clients.claim();
 });
 
@@ -35,6 +39,37 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
+  // برای صفحه اصلی، همیشه ابتدا نسخه جدید را از اینترنت بگیر
+  if (
+    request.mode === "navigate" ||
+    url.pathname.endsWith("/index.html")
+  ) {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+
+            caches.open(CACHE_NAME).then(cache => {
+              cache.put(request, copy);
+            });
+          }
+
+          return response;
+        })
+        .catch(async () => {
+          return (
+            await caches.match(request) ||
+            await caches.match("./index.html") ||
+            await caches.match("./")
+          );
+        })
+    );
+
+    return;
+  }
+
+  // برای فایل‌های دیگر، ابتدا از حافظه کش استفاده کن
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;
@@ -53,7 +88,7 @@ self.addEventListener("fetch", event => {
         }
 
         return response;
-      }).catch(() => caches.match("./"));
+      });
     })
   );
 });
