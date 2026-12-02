@@ -16,14 +16,12 @@ body.dark{--ink:#f5eee8;--muted:#c0b3aa;--cream:#171413;--card:#26211f;--line:#4
 button,input{font:inherit}button{cursor:pointer}
 header{position:relative;background:linear-gradient(120deg,var(--red),var(--orange));color:white;padding:24px 16px 20px;text-align:center;border-radius:0 0 26px 26px;box-shadow:0 5px 18px #8b271b25}
 .logo{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:20px;padding:5px;margin-bottom:8px}
-h1{font-size:25px;margin:2px 0;font-weight:900}
-header p{margin:2px 0 0;color:#fff5df;font-size:13px}
+h1{font-size:25px;margin:2px 0;font-weight:900}header p{margin:2px 0 0;color:#fff5df;font-size:13px}
 .header-tools{position:absolute;left:14px;top:14px;display:flex;gap:7px}
 .tool-btn{width:39px;height:39px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff20;color:white;font-size:18px;font-weight:bold}
-.brand-line{font-size:13px;font-weight:800;letter-spacing:.2px;color:#fff4d8;margin-top:8px}
-header .tagline{margin:2px 0 0;color:#fff5df;font-size:13px}
+.brand-line{font-size:13px;font-weight:800;letter-spacing:.2px;color:#fff4d8;margin-top:1px}
 .wrap{width:min(100% - 28px,1500px);margin:auto;padding:16px 0 40px}
-.notice{background:#fff8e7;border:1px solid #f5e8c9;border-radius:0;padding:10px 13px;color:#694b16;font-size:13px;margin:0 0 14px;text-align:center}
+.notice{background:#fff1cf;border:1px solid #ffe09a;border-radius:14px;padding:10px 13px;color:#694b16;font-size:13px;margin:0 0 14px;text-align:center}
 .notice a{display:inline-block;color:#a52b20;font-weight:900;text-decoration:none;margin-inline-start:6px}
 .hero{background:linear-gradient(135deg,#8e1717,#e95722);border-radius:20px;padding:17px;color:white;margin-bottom:18px;box-shadow:0 5px 15px #8b271b20;overflow:hidden}
 .hero h2{font-size:19px;margin:0 0 5px}.hero p{font-size:12px;margin:0 0 12px;color:#fff1d9}
@@ -88,49 +86,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 .cart-actions{display:flex;gap:8px;flex-wrap:wrap}.cart-clear,.cart-share,.cart-next{flex:1;border-radius:11px;padding:10px;font-size:12px;font-weight:bold}
 .cart-clear{border:1px solid #e4bdb2;background:var(--card);color:#a52d22}.cart-share{border:1px solid #f0c18e;background:#fff2df;color:#9a4b16}.cart-next{border:0;background:var(--red);color:white}
 .cart-note{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0}
-@media(min-width:600px){
-.items{grid-template-columns:repeat(2,minmax(0,1fr))}
-.wrap{padding-top:22px}
-.logo{width:96px;height:96px}
-.item-photo{height:165px}
-.featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.exclusive-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.hero-collage img{height:105px}
-.cart-overlay{align-items:center}
-.cart-panel{border-radius:20px}
-}
-@media(min-width:900px){
-.items{grid-template-columns:repeat(3,minmax(0,1fr))}
-.wrap{width:min(100% - 48px,1600px)}
-.item-photo{height:190px}
-.hero{padding:22px 25px}
-.hero-collage img{height:125px}
-}
-@media(min-width:1250px){
-.items{grid-template-columns:repeat(4,minmax(0,1fr))}
-.item-photo{height:205px}
-.wrap{width:min(100% - 64px,1720px)}
-}
-@media(max-width:480px){
-.header-tools{left:10px;top:10px}
-.tool-btn{width:35px;height:35px}
-.item-top{gap:7px}
-.price-wrap{gap:8px}
-.price{font-size:12px}
-.item-body{padding:10px}
-.cart-float{bottom:10px;left:10px}
-}
-html[dir="ltr"] body{text-align:left}
-html[dir="ltr"] .header-tools{left:auto;right:14px}
-html[dir="ltr"] .cart-float{left:auto;right:12px}
-
-/* اصلاح اندازه تصاویر در دسکتاپ */
-@media(min-width:900px){
-.hero-collage{max-width:1100px;margin:12px auto}
-.hero-collage img{height:90px}
-.featured-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1300px;margin:0 auto}
-.featured-card img{height:95px}
-}
+@media(min-width:600px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding-top:22px}.logo{width:96px;height:96px}.item-photo{height:165px}.featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.exclusive-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-collage img{height:105px}.cart-overlay{align-items:center}.cart-panel{border-radius:20px}}
+@media(min-width:900px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{width:min(100% - 48px,1600px)}.item-photo{height:190px}.hero{padding:22px 25px}.hero-collage img{height:125px}}
+@media(min-width:1250px){.items{grid-template-columns:repeat(4,minmax(0,1fr))}.item-photo{height:205px}.wrap{width:min(100% - 64px,1720px)}}
+@media(max-width:480px){.header-tools{left:10px;top:10px}.tool-btn{width:35px;height:35px}.item-top{gap:7px}.price-wrap{gap:8px}.price{font-size:12px}.item-body{padding:10px}.cart-float{bottom:10px;left:10px}}
+html[dir="ltr"] body{text-align:left}html[dir="ltr"] .header-tools{left:auto;right:14px}html[dir="ltr"] .cart-float{left:auto;right:12px}
 </style>
 </head>
 <body>
@@ -140,10 +100,13 @@ html[dir="ltr"] .cart-float{left:auto;right:12px}
   <button class="tool-btn" id="languageToggle" type="button" aria-label="Change language" title="English">EN</button>
  </div>
  <img class="logo" src="logo.jpg" alt="لوگوی اکبرجوجه بامزه" onerror="this.style.display='none'">
- <div class="brand-line" dir="rtl">A.J.B | اکبرجوجه بامزه</div>
- <p class="tagline" data-i18n="tagline">اولین رستوران تخصصی غذاهای شمالی در تبریز</p>
+ <h1>اکبرجوجه بامزه</h1>
+ <div class="brand-line">اکبرجوجه بامزه | A.J.B</div>
+ <p data-i18n="tagline">اولین رستوران تخصصی غذاهای شمالی در تبریز</p>
 </header>
 
+ <p data-i18n="tagline">اولین رستوران تخصصی غذاهای شمالی در تبریز</p>
+</header>
 <main class="wrap">
 <div class="notice"><span data-i18n="instagramText">برای دیدن تصاویر و تازه‌های رستوران، ما را دنبال کنید:</span> <a href="https://www.instagram.com/akbarjoojeh.tabriz/" target="_blank" rel="noopener" dir="ltr">@akbarjoojeh.tabriz</a></div>
 <section class="hero">
@@ -304,4 +267,14 @@ function openCart(){document.getElementById("cartOverlay").classList.add("open")
 function closeCart(){document.getElementById("cartOverlay").classList.remove("open");document.body.style.overflow="";}
 async function shareCart(){if(!cart.length){alert("سبد خرید خالی است!");return;}const total=cart.reduce((s,i)=>s+i.price*i.qty,0),lines=cart.map((i,n)=>(n+1)+"- "+i.name+" ("+i.option+")\nتعداد: "+i.qty+"\nقیمت واحد: "+money(i.price)+"\nجمع: "+money(i.price*i.qty)).join("\n\n"),message="🍽️ سبد خرید از اکبرجوجه بامزه\n━━━━━━━━━━━━━━\n"+lines+"\n\n💰 مبلغ کل: "+money(total)+"\n\nhttps://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";try{if(navigator.share)await navigator.share({title:"سبد خرید اکبرجوجه بامزه",text:message});else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(message);alert("متن سبد خرید کپی شد.");}else prompt("متن سبد خرید را کپی کنید:",message);}catch(e){if(e.name!=="AbortError")prompt("متن سبد خرید را کپی کنید:",message);}}
 function showCheckoutMessage(){if(!cart.length){alert("سبد خرید خالی است!");return;}const name=prompt("نام و نام خانوادگی خود را وارد کنید:");if(name===null)return;if(!name.trim()){alert("لطفاً نام خود را وارد کنید.");return;}const phone=prompt("شماره تماس خود را وارد کنید:");if(phone===null)return;if(!phone.trim()){alert("لطفاً شماره تماس را وارد کنید.");return;}const method=prompt("روش دریافت سفارش را انتخاب کنید:\n۱- ارسال به آدرس\n۲- تحویل حضوری از رستوران");if(method===null)return;if(!["1","2","۱","۲"].includes(method.trim())){alert("لطفاً عدد ۱ یا ۲ را وارد کنید.");return;}const delivery=["1","۱"].includes(method.trim());let address="";if(delivery){address=prompt("لطفاً آدرس کامل محل تحویل را وارد کنید:");if(address===null)return;if(!address.trim()){alert("برای ارسال سفارش، وارد کردن آدرس ضروری است.");return;}}const note=prompt("اگر توضیحی برای سفارش دارید بنویسید (اختیاری):")||"ندارد",total=cart.reduce((s,i)=>s+i.price*i.qty,0),lines=cart.map((i,n)=>(n+1)+"- "+i.name+" ("+i.option+")\nتعداد: "+i.qty+"\nقیمت واحد: "+money(i.price)+"\nجمع: "+money(i.price*i.qty)).join("\n\n"),message="🍽️ سفارش جدید از منوی آنلاین اکبرجوجه بامزه\n━━━━━━━━━━━━━━\n👤 نام مشتری: "+name.trim()+"\n📞 شماره تماس: "+phone.trim()+"\n📦 روش دریافت: "+(delivery?"ارسال به آدرس":"تحویل حضوری")+"\n"+(delivery?"📍 آدرس: "+address.trim()+"\n":"")+"━━━━━━━━━━━━━━\n🛒 اقلام سفارش:\n\n"+lines+"\n\n━━━━━━━━━━━━━━\n💰 مبلغ کل: "+money(total)+"\n📝 توضیحات: "+note.trim();location.href="https://wa.me/989114924083?text="+encodeURIComponent(message);}
-function applyLanguage(){const en=language==="en";document.documentElement.lang=en?"en":"fa";document.documentElement.dir=en?"ltr":"rtl";document.getElementById("languageToggle").textContent=en?"فا":"EN";document.getElementById("languageToggle").title=en?"Switch to Persian":"Switch to English";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;const fa={tagline:"اولین رستوران تخصصی غذاهای شمالی در تبریز",instagramText:"برای دیدن تصاویر و تازه‌های رستوران، ما را دنبال کنید:",heroTitle:"طعم شمال، مهمان سفره شما",heroDesc:"غذاهای محبوب و طعم‌های ویژه اکبرجوجه بامزه را ببینید.",viewMenu:"مشاهده منو",shareMenu:"📤 اشتراک‌گذاری منو",featuredTitle:"پیشنهاد ویژه بامزه",exclusiveTitle:"طعم‌های منحصربه‌فرد بامزه",discountTitle:"تخفیف‌های داغ بامزه",discountLead:"
+function applyLanguage(){const en=language==="en";document.documentElement.lang=en?"en":"fa";document.documentElement.dir=en?"ltr":"rtl";document.getElementById("languageToggle").textContent=en?"فا":"EN";document.getElementById("languageToggle").title=en?"Switch to Persian":"Switch to English";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;const fa={tagline:"اولین رستوران تخصصی غذاهای شمالی در تبریز",instagramText:"برای دیدن تصاویر و تازه‌های رستوران، ما را دنبال کنید:",heroTitle:"طعم شمال، مهمان سفره شما",heroDesc:"غذاهای محبوب و طعم‌های ویژه اکبرجوجه بامزه را ببینید.",viewMenu:"مشاهده منو",shareMenu:"📤 اشتراک‌گذاری منو",featuredTitle:"پیشنهاد ویژه بامزه",exclusiveTitle:"طعم‌های منحصربه‌فرد بامزه",discountTitle:"تخفیف‌های داغ بامزه",discountLead:"منتظر پیشنهادهای خوشمزه بامزه باشید!",discountDesc:"تخفیف‌های اختصاصی رستوران به‌محض فعال شدن در این بخش نمایش داده می‌شوند.",menuTitle:"منوی رستوران",contactTitle:"ارتباط و سفارش",callRestaurant:"تماس با رستوران",whatsappOrder:"سفارش از واتساپ",snappOrder:"سفارش از اسنپ‌فود",openOrderPage:"ورود به صفحه سفارش",addressTitle:"📍 آدرس رستوران",directions:"مسیریابی تا رستوران",qrTitle:"منوی آنلاین با یک اسکن",qrLead:"QR Code اختصاصی منوی اکبرجوجه بامزه",qrDesc:"با دوربین گوشی اسکن کنید و مستقیم وارد منوی رستوران شوید.",onlineMenu:"مشاهده منوی آنلاین",admin:"⚙️ ورود به پنل مدیریت",cart:"سبد خرید",yourCart:"سبد خرید شما",payable:"مبلغ قابل پرداخت:",clearCart:"خالی کردن سبد",share:"📤 اشتراک‌گذاری",checkout:"ادامه و ثبت سفارش",cartNote:"با اشتراک‌گذاری، فهرست خرید را برای دیگران بفرستید. برای ثبت سفارش نهایی، گزینه ادامه را بزنید."};const enMap={tagline:"A destination for Northern Iranian cuisine in Tabriz",instagramText:"Follow us for restaurant photos and updates:",heroTitle:"A Taste of the North, Served at Your Table",heroDesc:"Discover Akbar Joojeh Bamzeh favorites and signature flavors.",viewMenu:"View Menu",shareMenu:"📤 Share Menu",featuredTitle:"Bamzeh Specials",exclusiveTitle:"Bamzeh Exclusives",discountTitle:"Hot Offers",discountLead:"Stay tuned for delicious offers!",discountDesc:"Exclusive restaurant offers will appear here when available.",menuTitle:"Restaurant Menu",contactTitle:"Contact & Order",callRestaurant:"Call the Restaurant",whatsappOrder:"Order on WhatsApp",snappOrder:"Order on Snappfood",openOrderPage:"Open order page",addressTitle:"📍 Restaurant Address",directions:"Get Directions",qrTitle:"Scan for Online Menu",qrLead:"Akbar Joojeh Bamzeh Menu QR Code",qrDesc:"Scan with your phone camera to open our menu.",onlineMenu:"View Online Menu",admin:"⚙️ Admin Panel",cart:"Cart",yourCart:"Your Cart",payable:"Total to Pay:",clearCart:"Clear Cart",share:"📤 Share",checkout:"Checkout",cartNote:"Share your cart list with others, or continue to submit your order."};el.textContent=en?enMap[key]:fa[key];});searchInput.placeholder=en?"Search menu items...":"جست‌وجوی نام غذا...";searchInput.setAttribute("aria-label",en?"Search menu items":"جست‌وجوی غذا");document.querySelectorAll(".filters button").forEach(b=>b.textContent=tr(b.dataset.filter)+(b.dataset.filter==="علاقه‌مندی‌ها"?"":""));render();}
+document.getElementById("languageToggle").addEventListener("click",()=>{language=language==="fa"?"en":"fa";try{localStorage.setItem("bamzehLanguage",language);}catch(e){}applyLanguage();});
+function applyTheme(){const dark=localStorage.getItem("bamzehTheme")==="dark";document.body.classList.toggle("dark",dark);document.getElementById("themeToggle").textContent=dark?"☀":"☾";}
+document.getElementById("themeToggle").addEventListener("click",()=>{const dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",dark);try{localStorage.setItem("bamzehTheme",dark?"dark":"light");}catch(e){}applyTheme();});
+function render(){renderFeatured();renderExclusive();renderMenu();}
+render();renderCart();applyTheme();applyLanguage();
+const menuUrl="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";document.getElementById("menuQR").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(menuUrl);document.getElementById("menuLink").href=menuUrl;
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(error=>console.error("Service Worker registration failed:",error));});}
+</script>
+</body>
+</html>
