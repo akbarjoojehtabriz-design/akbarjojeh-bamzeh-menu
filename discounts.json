@@ -1,13 +1,21 @@
 {
-  "couponCodes": [],
   "discounts": [
     {
-      "endDate": "2026-12-06",
+      "percent": 20,
       "id": "d1796430745342450",
-      "active": true,
       "name": "کشک بادمجان",
+      "active": true,
       "startDate": "2026-12-05",
-      "percent": 20
+      "endDate": "2026-12-06"
+    },
+    {
+      "percent": 20,
+      "active": true,
+      "endDate": "2026-12-06",
+      "name": "میرزاقاسمی",
+      "startDate": "2026-12-05",
+      "id": "d1796430765680803"
     }
-  ]
+  ],
+  "couponCodes": []
 }
