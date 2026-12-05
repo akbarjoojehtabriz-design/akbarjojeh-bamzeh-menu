@@ -1,13 +1,4 @@
 {
   "couponCodes": [],
-  "discounts": [
-    {
-      "startDate": "",
-      "percent": 20,
-      "active": true,
-      "endDate": "",
-      "name": "اکبرجوجه",
-      "id": "d1796338508899712"
-    }
-  ]
+  "discounts": []
 }
