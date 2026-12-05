@@ -1,20 +1,28 @@
 {
   "discounts": [
     {
-      "percent": 20,
       "id": "d1796430745342450",
       "name": "کشک بادمجان",
       "active": true,
+      "endDate": "2026-12-06",
       "startDate": "2026-12-05",
-      "endDate": "2026-12-06"
+      "percent": 20
     },
     {
-      "percent": 20,
-      "active": true,
       "endDate": "2026-12-06",
+      "id": "d1796430765680803",
       "name": "میرزاقاسمی",
+      "active": true,
       "startDate": "2026-12-05",
-      "id": "d1796430765680803"
+      "percent": 20
+    },
+    {
+      "id": "d1796430793812515",
+      "name": "جوجه کباب مخصوص",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-06",
+      "percent": 20,
+      "active": true
     }
   ],
   "couponCodes": []
