@@ -1,21 +1,30 @@
 {
   "discounts": [
     {
-      "active": true,
       "id": "d1796430765680803",
-      "name": "میرزاقاسمی",
-      "percent": 20,
       "startDate": "2026-12-05",
-      "endDate": "2026-12-06"
+      "percent": 20,
+      "endDate": "2026-12-06",
+      "name": "میرزاقاسمی",
+      "active": true
     },
     {
+      "startDate": "2026-12-05",
+      "name": "جوجه کباب مخصوص",
       "percent": 20,
       "active": true,
       "endDate": "2026-12-06",
-      "startDate": "2026-12-05",
-      "id": "d1796430793812515",
-      "name": "جوجه کباب مخصوص"
+      "id": "d1796430793812515"
     }
   ],
-  "couponCodes": []
+  "couponCodes": [
+    {
+      "active": true,
+      "code": "AJBT",
+      "id": "d1796601069732245",
+      "endDate": "2026-12-07",
+      "percent": 15,
+      "minOrder": 690000
+    }
+  ]
 }
