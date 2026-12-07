@@ -1,22 +1,13 @@
 {
-  "discounts": [
-    {
-      "endDate": "2026-12-06",
-      "percent": 20,
-      "startDate": "2026-12-05",
-      "name": "جوجه کباب مخصوص",
-      "active": true,
-      "id": "d1796430793812515"
-    }
-  ],
   "couponCodes": [
     {
-      "code": "AJBT",
-      "minOrder": 690000,
-      "endDate": "2026-12-07",
-      "percent": 15,
       "active": true,
-      "id": "d1796601069732245"
+      "minOrder": 690000,
+      "code": "AJBT",
+      "endDate": "2026-12-07",
+      "id": "d1796601069732245",
+      "percent": 15
     }
-  ]
+  ],
+  "discounts": []
 }
