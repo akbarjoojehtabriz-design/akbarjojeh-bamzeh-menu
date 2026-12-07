@@ -289,6 +289,13 @@ discountPercent=activeDiscountPercent,
  <strong>مبلغ پرداختی: ${money(total)}</strong>
  </div>`;
 }
+ function openCart(){
+ document.getElementById("cartOverlay").classList.add("open");
+}
+
+function closeCart(){
+ document.getElementById("cartOverlay").classList.remove("open");
+}
 function showCheckoutMessage(){if(!cart.length){alert("سبد خرید خالی است!");return;}const name=prompt("نام و نام خانوادگی خود را وارد کنید:");if(name===null)return;if(!name.trim()){alert("لطفاً نام خود را وارد کنید.");return;}const phone=prompt("شماره تماس خود را وارد کنید:");if(phone===null)return;if(!phone.trim()){alert("لطفاً شماره تماس را وارد کنید.");return;}const method=prompt("روش دریافت سفارش را انتخاب کنید:\n۱- ارسال به آدرس\n۲- تحویل حضوری از رستوران");if(method===null)return;if(!["1","2","۱","۲"].includes(method.trim())){alert("لطفاً عدد ۱ یا ۲ را وارد کنید.");return;}const delivery=["1","۱"].includes(method.trim());let address="";if(delivery){address=prompt("لطفاً آدرس کامل محل تحویل را وارد کنید:");if(address===null)return;if(!address.trim()){alert("برای ارسال سفارش، وارد کردن آدرس ضروری است.");return;}}const note=prompt("اگر توضیحی برای سفارش دارید بنویسید (اختیاری):")||"ندارد",subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0),discount=subtotal*activeDiscountPercent/100,total=subtotal-discount,lines=cart.map((i,n)=>(n+1)+"- "+i.name+" ("+i.option+")\nتعداد: "+i.qty+"\nقیمت واحد: "+money(i.price)+"\nجمع: "+money(i.price*i.qty)).join("\n\n"),message="🍽️ سفارش جدید از منوی آنلاین اکبرجوجه بامزه\n━━━━━━━━━━━━━━\n👤 نام مشتری: "+name.trim()+"\n📞 شماره تماس: "+phone.trim()+"\n📦 روش دریافت: "+(delivery?"ارسال به آدرس":"تحویل حضوری")+"\n"+(delivery?"📍 آدرس: "+address.trim()+"\n":"")+"━━━━━━━━━━━━━━\n🛒 اقلام سفارش:\n\n"+lines+"\n\n━━━━━━━━━━━━━━\n💵 جمع اولیه: "+money(subtotal)+"\n🏷️ تخفیف "+activeDiscountPercent+"٪: "+money(discount)+"\n💰 مبلغ پرداختی: "+money(total)+"\n📝 توضیحات: "+note.trim();location.href="https://wa.me/989114924083?text="+encodeURIComponent(message);}
 const DISCOUNTS_URL="https://raw.githubusercontent.com/akbarjoojehtabriz-design/akbarjojeh-bamzeh-menu/main/discounts.json";
  let activeDiscountPercent=0;
