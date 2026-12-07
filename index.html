@@ -235,18 +235,76 @@ const money=n=>new Intl.NumberFormat(language==="en"?"en-US":"fa-IR").format(n)+
 const normalize=s=>(s||"").normalize("NFC").replace(/\s+/g," ").trim();
 const tr=s=>language==="en"?(translations[s]||s):s;
 const descTr=s=>language==="en"?(descTranslations[s]||s):s;
-const allItems=sections.flatMap((section,index)=>section.items.map(item=>({...item,sectionTitle:section.title,sectionIndex:index})));
-function findItem(sectionName,itemName){return allItems.find(x=>x.sectionTitle===sectionName&&normalize(x.name)===normalize(itemName));}
+let liveSections=sections;
+let allItems=sections.flatMap((section,index)=>
+ section.items.map(item=>({...item,sectionTitle:section.title,sectionIndex:index}))
+);
+function findItem(sectionName,itemName){
+return allItems.find(x=>x.sectionTitle===sectionName&&normalize(x.name)===normalize(itemName));
+}
 function getImage(item){return imageMap[normalize(item.name)]||"";}
 function priceMarkup(item,sectionTitle){if(item.rice!==undefined){const riceLabel=sectionTitle==="کته ماهی"?"با برنج":"با کته";return `<div class="price">${money(item.rice)}<small>${tr(riceLabel)}</small></div><div class="price">${money(item.noRice)}<small>${tr("خوراک")}</small></div>`;}if(item.price!==undefined)return `<div class="price">${money(item.price)}</div>`;return `<div class="price">${tr("قیمت روز")}</div>`;}
 function getBadges(item){const key=normalize(item.name);let html="";if(popularItems.map(normalize).includes(key))html+='<span class="badge popular">⭐ '+(language==="en"?"Popular":"محبوب")+'</span>';if(bestSellerItems.map(normalize).includes(key))html+='<span class="badge best">🔥 '+(language==="en"?"Bestseller":"پرفروش")+'</span>';if(newItems.map(normalize).includes(key))html+='<span class="badge new">🆕 '+(language==="en"?"New":"جدید")+'</span>';return html;}
 function saveFavorites(){try{localStorage.setItem("bamzehFavorites",JSON.stringify(favorites));}catch(e){}}
 function toggleFavorite(itemName){const key=normalize(itemName);if(favorites.includes(key))favorites=favorites.filter(x=>x!==key);else favorites.push(key);saveFavorites();render();}
 function categoryType(title){if(title==="غذاهای گیاهی")return "گیاهی";if(title==="سوپ و آش")return "سوپ و آش";if(title==="سالاد")return "سالاد";if(title==="پیش‌غذا"||title==="سرویس کامل")return "پیش‌غذا";if(title==="نوشیدنی")return "نوشیدنی";return "اصلی";}
-function renderTabs(){tabs.innerHTML="";sections.forEach((section,index)=>{const b=document.createElement("button");b.textContent=tr(section.title);b.className=index===active?"active":"";b.onclick=()=>{active=index;currentFilter="همه";favoriteMode=false;document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));document.querySelector('[data-filter="همه"]').classList.add("active");searchInput.value="";render();};tabs.appendChild(b);});}
+function renderTabs(){
+tabs.innerHTML="";
+liveSections.forEach((section,index)=>{
+const b=document.createElement("button");
+b.textContent=tr(section.title);
+b.className=index===active?"active":"";
+b.onclick=()=>{
+active=index;
+currentFilter="همه";
+favoriteMode=false;
+document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+document.querySelector('[data-filter="همه"]').classList.add("active");
+searchInput.value="";
+render();
+};
+tabs.appendChild(b);
+});
+}
 function addButtonsHTML(item){const key=normalize(item.name),safeKey=encodeURIComponent(key);if(item.rice!==undefined){const riceLabel=item.sectionTitle==="کته ماهی"?"با برنج":"با کته";return `<div class="add-options"><button class="add-cart" onclick="addToCart(decodeURIComponent('${safeKey}'),'${riceLabel}',${item.rice})">➕ ${language==="en"?"Add":"افزودن"} ${tr(riceLabel)}</button><button class="add-cart" onclick="addToCart(decodeURIComponent('${safeKey}'),'خوراک',${item.noRice})">➕ ${language==="en"?"Add":"افزودن"} ${tr("خوراک")}</button></div>`;}if(item.price!==undefined)return `<div class="add-options"><button class="add-cart single" onclick="addToCart(decodeURIComponent('${safeKey}'),'یک پرس',${item.price})">🛒 ${tr("افزودن به سبد خرید")}</button></div>`;return "";}
 function cardHTML(item){const key=normalize(item.name),src=getImage(item),favorite=favorites.includes(key),photo=src?`<img class="item-photo" src="${src}" alt="${key}" loading="lazy" onerror="this.style.display='none'">`:"",badges=getBadges(item),safeKey=encodeURIComponent(key);return `<article class="item">${photo}<div class="item-body"><div class="item-top"><div style="flex:1;min-width:0"><div class="name">${tr(key)}</div>${item.desc?`<div class="desc">${descTr(item.desc).replace(/\n/g,"<br>")}</div>`:""}${badges?`<div class="badges">${badges}</div>`:""}</div><button class="favorite ${favorite?"active":""}" aria-label="افزودن به علاقه‌مندی‌ها" onclick="toggleFavorite(decodeURIComponent('${safeKey}'))">${favorite?"♥":"♡"}</button><div class="price-wrap">${priceMarkup(item,item.sectionTitle)}</div></div>${addButtonsHTML(item)}</div></article>`;}
-function renderMenu(){const query=normalize(searchInput.value).toLocaleLowerCase(),searching=query.length>0,filtering=currentFilter!=="همه",showingFavorites=favoriteMode||currentFilter==="علاقه‌مندی‌ها";let list=[];if(searching||filtering||showingFavorites){list=allItems.filter(item=>{const matchesSearch=!searching||normalize(item.name).toLocaleLowerCase().includes(query)||normalize(item.desc).toLocaleLowerCase().includes(query);const matchesFilter=currentFilter==="همه"||currentFilter==="علاقه‌مندی‌ها"||categoryType(item.sectionTitle)===currentFilter;const matchesFavorite=!showingFavorites||favorites.includes(normalize(item.name));return matchesSearch&&matchesFilter&&matchesFavorite;});sectionName.textContent=showingFavorites?(language==="en"?"Your Favorites":"علاقه‌مندی‌های شما"):searching?(language==="en"?"Search Results":"نتایج جست‌وجو"):currentFilter==="همه"?(language==="en"?"All Items":"همه غذاها"):tr(currentFilter);}else{const s=sections[active];list=s.items.map(item=>({...item,sectionTitle:s.title}));sectionName.innerHTML=s.subtitle?`${tr(s.title)} <small>${language==="en"?"(Meat-free and rice-free)":s.subtitle}</small>`:tr(s.title);}itemsContainer.innerHTML=list.length?list.map(cardHTML).join(""):`<div class="empty">${language==="en"?"No items found. Try another search.":"موردی پیدا نشد. نام دیگری را جست‌وجو کنید."}</div>`;renderTabs();}
+function renderMenu(){
+const query=normalize(searchInput.value).toLocaleLowerCase();
+const searching=query.length>0;
+const filtering=currentFilter!=="همه";
+const showingFavorites=favoriteMode||currentFilter==="علاقه‌مندی‌ها";
+let list=[];
+
+if(searching||filtering||showingFavorites){
+list=allItems.filter(item=>{
+const matchesSearch=!searching||
+normalize(item.name).toLocaleLowerCase().includes(query)||
+normalize(item.desc).toLocaleLowerCase().includes(query);
+const matchesFilter=currentFilter==="همه"||
+currentFilter==="علاقه‌مندی‌ها"||
+categoryType(item.sectionTitle)===currentFilter;
+const matchesFavorite=!showingFavorites||
+favorites.includes(normalize(item.name));
+return matchesSearch&&matchesFilter&&matchesFavorite;
+});
+sectionName.textContent=showingFavorites?
+(language==="en"?"Your Favorites":"علاقه‌مندی‌های شما"):
+searching?
+(language==="en"?"Search Results":"نتایج جست‌وجو"):
+currentFilter==="همه"?
+(language==="en"?"All Items":"همه غذاها"):tr(currentFilter);
+}else{
+const s=liveSections[active];
+list=s?s.items.map(item=>({...item,sectionTitle:s.title})):[];
+sectionName.innerHTML=s?
+(s.subtitle?`${tr(s.title)} <small>${language==="en"?"(Meat-free and rice-free)":s.subtitle}</small>`:tr(s.title)):"";
+}
+
+itemsContainer.innerHTML=list.length?
+list.map(cardHTML).join(""):
+`<div class="empty">${language==="en"?"No items found. Try another search.":"موردی پیدا نشد. نام دیگری را جست‌وجو کنید."}</div>`;
+renderTabs();
+}
 function renderFeatured(){const grid=document.getElementById("featuredGrid");grid.innerHTML=featured.map(entry=>{const item=findItem(entry.section,entry.item);if(!item)return "";const src=getImage(item),photo=src?`<img src="${src}" alt="${entry.title}" loading="lazy" onerror="this.style.display='none'">`:"";let price="";if(item.rice!==undefined)price=money(item.rice);else if(item.price!==undefined)price=money(item.price);return `<div class="featured-card" onclick="goToItem('${encodeURIComponent(entry.section)}','${encodeURIComponent(entry.item)}')">${photo}<div class="featured-content"><div class="featured-name">${tr(entry.title)}</div>${price?`<div class="featured-price">${price}</div>`:""}<div class="featured-link">${language==="en"?"View in menu →":"مشاهده در منوی اصلی ←"}</div></div></div>`;}).join("");}
 function renderExclusive(){document.getElementById("exclusiveGrid").innerHTML=exclusive.map(name=>`<article class="exclusive-card"><span class="badge special">${language==="en"?"Bamzeh Exclusive":"اختصاصی بامزه"}</span><h3>${name}</h3><p>${language==="en"?"Call the restaurant for price and availability.":"برای اطلاع از قیمت و موجودی، با رستوران تماس بگیرید."}</p></article>`).join("");}
 function goToItem(section,item){active=sections.findIndex(x=>x.title===decodeURIComponent(section));if(active<0)return;currentFilter="همه";favoriteMode=false;searchInput.value="";document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));document.querySelector('[data-filter="همه"]').classList.add("active");render();document.getElementById("menu").scrollIntoView({behavior:"smooth"});}
