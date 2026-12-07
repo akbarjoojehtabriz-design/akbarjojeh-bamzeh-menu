@@ -1,13 +1,22 @@
 {
-  "couponCodes": [
+  "discounts": [
     {
+      "name": "تست تخفیف",
+      "percent": 20,
+      "endDate": "",
+      "id": "d1796640920671296",
       "active": true,
-      "minOrder": 690000,
-      "code": "AJBT",
-      "endDate": "2026-12-07",
-      "id": "d1796601069732245",
-      "percent": 15
+      "startDate": ""
     }
   ],
-  "discounts": []
+  "couponCodes": [
+    {
+      "id": "d1796601069732245",
+      "active": true,
+      "percent": 15,
+      "minOrder": 690000,
+      "endDate": "2026-12-07",
+      "code": "AJBT"
+    }
+  ]
 }
