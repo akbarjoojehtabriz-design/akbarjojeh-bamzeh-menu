@@ -264,7 +264,6 @@ function renderCart(){
  count=cart.reduce((s,i)=>s+i.qty,0),
  subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0),
 discountPercent=activeDiscountPercent,
-dummy=console.log("درصد تخفیف:",activeDiscountPercent),
  discount=subtotal*discountPercent/100,
  total=subtotal-discount,
  f=document.getElementById("cartFloat");
