@@ -378,17 +378,42 @@ f.animate([{transform:"scale(1)"},{transform:"scale(1.05)"},{transform:"scale(1)
 function changeQty(id,amount){const x=cart.find(i=>i.id===id);if(!x)return;x.qty+=amount;if(x.qty<=0)cart=cart.filter(i=>i.id!==id);saveCart();renderCart();}
 function removeCartItem(id){cart=cart.filter(i=>i.id!==id);saveCart();renderCart();}
 function clearCart(){if(!cart.length)return;if(!confirm("سبد خرید کاملاً خالی شود؟"))return;cart=[];saveCart();renderCart();}
-function renderCart(){
- const c=document.getElementById("cartItems"),
- count=cart.reduce((s,i)=>s+i.qty,0),
- subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0),
-discountPercent=activeDiscountPercent,
- discount=subtotal*discountPercent/100,
- total=subtotal-discount,
- f=document.getElementById("cartFloat");
 
- document.getElementById("cartCount").textContent=new Intl.NumberFormat(language==="en"?"en-US":"fa-IR").format(count);
- document.getElementById("cartFloatTotal").textContent=cart.length?money(total):(language==="en"?"Your cart is empty":"سبد شما خالی است");
+function renderCart(){
+ const c=document.getElementById("cartItems");
+ const count=cart.reduce((s,i)=>s+i.qty,0);
+ const f=document.getElementById("cartFloat");
+
+ const discountNameKey=value=>String(value||"")
+  .normalize("NFKC")
+  .replace(/[يى]/g,"ی")
+  .replace(/ك/g,"ک")
+  .replace(/[\u200c\s]+/g," ")
+  .trim();
+
+ const lines=cart.map(i=>{
+  const offer=activeDiscounts.find(x=>
+   discountNameKey(x.name)===discountNameKey(i.name)
+  );
+
+  const p=Number(offer?.percent)||0;
+  const percent=p>0&&p<=100?p:0;
+  const subtotal=Number(i.price)*Number(i.qty);
+  const discount=Math.round(subtotal*percent/100);
+
+  return {item:i,subtotal,discount,percent};
+ });
+
+ const subtotal=lines.reduce((s,x)=>s+x.subtotal,0);
+ const discount=lines.reduce((s,x)=>s+x.discount,0);
+ const total=subtotal-discount;
+
+ document.getElementById("cartCount").textContent=
+  new Intl.NumberFormat(language==="en"?"en-US":"fa-IR").format(count);
+
+ document.getElementById("cartFloatTotal").textContent=
+  cart.length?money(total):(language==="en"?"Your cart is empty":"سبد شما خالی است");
+
  document.getElementById("cartTotal").textContent=money(total);
  f.classList.toggle("empty-cart",!cart.length);
 
@@ -397,15 +422,30 @@ discountPercent=activeDiscountPercent,
   return;
  }
 
- c.innerHTML=cart.map(i=>{
+ c.innerHTML=lines.map(line=>{
+  const i=line.item;
   const id=encodeURIComponent(i.id);
-  return `<div class="cart-row"><div class="cart-info"><div class="cart-item-name">${tr(i.name)}</div><div class="cart-item-option">${tr(i.option)} · ${money(i.price)}</div><div class="cart-item-price">${money(i.price*i.qty)}</div><button class="cart-remove" onclick="removeCartItem(decodeURIComponent('${id}'))">${language==="en"?"Remove":"حذف از سبد"}</button></div><div class="qty-controls"><button onclick="changeQty(decodeURIComponent('${id}'),1)">+</button><span>${new Intl.NumberFormat(language==="en"?"en-US":"fa-IR").format(i.qty)}</span><button onclick="changeQty(decodeURIComponent('${id}'),-1)">−</button></div></div>`;
+
+  return `<div class="cart-row">
+   <div class="cart-info">
+    <div class="cart-item-name">${tr(i.name)}</div>
+    <div class="cart-item-option">${tr(i.option)} · ${money(i.price)}</div>
+    <div class="cart-item-price">${money(line.subtotal)}</div>
+    ${line.discount>0?`<div style="color:#16803c;font-size:12px">تخفیف ${line.percent}٪: ${money(line.discount)}</div><div style="color:#16803c;font-weight:bold">قیمت پس از تخفیف: ${money(line.subtotal-line.discount)}</div>`:""}
+    <button class="cart-remove" onclick="removeCartItem(decodeURIComponent('${id}'))">${language==="en"?"Remove":"حذف از سبد"}</button>
+   </div>
+   <div class="qty-controls">
+    <button onclick="changeQty(decodeURIComponent('${id}'),1)">+</button>
+    <span>${new Intl.NumberFormat(language==="en"?"en-US":"fa-IR").format(i.qty)}</span>
+    <button onclick="changeQty(decodeURIComponent('${id}'),-1)">−</button>
+   </div>
+  </div>`;
  }).join("");
 
  c.innerHTML+=`<div style="padding:12px;border-top:1px solid #ddd">
- <div>جمع اولیه: ${money(subtotal)}</div>
- <div style="color:#16803c">تخفیف آزمایشی ۲۰٪: ${money(discount)}</div>
- <strong>مبلغ پرداختی: ${money(total)}</strong>
+  <div>جمع اولیه: ${money(subtotal)}</div>
+  ${discount>0?`<div style="color:#16803c">جمع تخفیف: ${money(discount)}</div>`:""}
+  <strong>مبلغ پرداختی: ${money(total)}</strong>
  </div>`;
 }
  function openCart(){
@@ -510,7 +550,7 @@ async function showCheckoutMessage(){
  }
 }
 const DISCOUNTS_URL="https://raw.githubusercontent.com/akbarjoojehtabriz-design/akbarjojeh-bamzeh-menu/main/discounts.json";
- let activeDiscountPercent=0;
+let activeDiscounts=[];
 function escapeDiscountText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}[ch]));}
 function discountDateIsValid(item){
  const now=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -530,7 +570,7 @@ async function renderDiscounts(){
   if(!response.ok)throw new Error("Discount file unavailable: "+response.status);
   const data=await response.json();
   const offers=Array.isArray(data.discounts)?data.discounts.filter(item=>item && item.active===true && discountDateIsValid(item)):[];
-  activeDiscountPercent=offers.length?Number(offers[0].percent)||0:0;
+ activeDiscounts=offers;
   renderCart();
   if(!offers.length){showDiscountPlaceholder();return;}
   area.innerHTML=offers.map(item=>{
