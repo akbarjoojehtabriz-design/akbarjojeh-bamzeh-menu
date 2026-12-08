@@ -1,30 +1,22 @@
 {
   "discounts": [
     {
-      "percent": 20,
-      "name": "تست تخفیف",
-      "endDate": "",
-      "active": true,
-      "startDate": "",
-      "id": "d1796640920671296"
-    },
-    {
       "startDate": "2026-12-08",
-      "name": "خوراک جوجه کباب مخصوص",
+      "endDate": "2026-12-09",
       "percent": 25,
-      "id": "d1796752098513718",
+      "name": "خوراک جوجه کباب مخصوص",
       "active": true,
-      "endDate": "2026-12-09"
+      "id": "d1796752098513718"
     }
   ],
   "couponCodes": [
     {
-      "percent": 15,
       "active": true,
-      "endDate": "2026-12-07",
       "id": "d1796601069732245",
+      "code": "AJBT",
       "minOrder": 690000,
-      "code": "AJBT"
+      "endDate": "2026-12-07",
+      "percent": 15
     }
   ]
 }
