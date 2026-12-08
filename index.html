@@ -297,7 +297,18 @@ render();
 tabs.appendChild(b);
 });
 }
-function addButtonsHTML(item){const key=normalize(item.name),safeKey=encodeURIComponent(key);if(item.rice!==undefined){const riceLabel=item.sectionTitle==="کته ماهی"?"با برنج":"با کته";return `<div class="add-options"><button class="add-cart" onclick="addToCart(decodeURIComponent('${safeKey}'),'${riceLabel}',${item.rice})">➕ ${language==="en"?"Add":"افزودن"} ${tr(riceLabel)}</button><button class="add-cart" onclick="addToCart(decodeURIComponent('${safeKey}'),'خوراک',${item.noRice})">➕ ${language==="en"?"Add":"افزودن"} ${tr("خوراک")}</button></div>`;}if(item.price!==undefined)return `<div class="add-options"><button class="add-cart single" onclick="addToCart(decodeURIComponent('${safeKey}'),'یک پرس',${item.price})">🛒 ${tr("افزودن به سبد خرید")}</button></div>`;return "";}
+function addButtonsHTML(item){
+const key=normalize(item.name),safeKey=encodeURIComponent(key),menuId=Number(item.id)||0;
+if(item.rice!==undefined){
+const riceLabel=item.sectionTitle==="کته ماهی"?"با برنج":"با کته";
+return `<div class="add-options">
+<button class="add-cart" onclick="addToCart(decodeURIComponent('${safeKey}'),'${riceLabel}',${item.rice},${menuId})">➕ ${language==="en"?"Add":"افزودن"} ${tr(riceLabel)}</button>
+<button class="add-cart" onclick="addToCart(decodeURIComponent('${safeKey}'),'خوراک',${item.noRice},${menuId})">➕ ${language==="en"?"Add":"افزودن"} ${tr("خوراک")}</button>
+</div>`;
+}
+if(item.price!==undefined)return `<div class="add-options"><button class="add-cart single" onclick="addToCart(decodeURIComponent('${safeKey}'),'یک پرس',${item.price},${menuId})">🛒 ${tr("افزودن به سبد خرید")}</button></div>`;
+return "";
+}
 function cardHTML(item){const key=normalize(item.name),src=getImage(item),favorite=favorites.includes(key),photo=src?`<img class="item-photo" src="${src}" alt="${key}" loading="lazy" onerror="this.style.display='none'">`:"",badges=getBadges(item),safeKey=encodeURIComponent(key);return `<article class="item">${photo}<div class="item-body"><div class="item-top"><div style="flex:1;min-width:0"><div class="name">${tr(key)}</div>${item.desc?`<div class="desc">${descTr(item.desc).replace(/\n/g,"<br>")}</div>`:""}${badges?`<div class="badges">${badges}</div>`:""}</div><button class="favorite ${favorite?"active":""}" aria-label="افزودن به علاقه‌مندی‌ها" onclick="toggleFavorite(decodeURIComponent('${safeKey}'))">${favorite?"♥":"♡"}</button><div class="price-wrap">${priceMarkup(item,item.sectionTitle)}</div></div>${addButtonsHTML(item)}</div></article>`;}
 function renderMenu(){
 const query=normalize(searchInput.value).toLocaleLowerCase();
@@ -344,7 +355,26 @@ searchInput.addEventListener("input",renderMenu);
 async function shareMenu(){const url="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/",message="🍽️ منوی آنلاین اکبرجوجه بامزه\nطعم شمال، مهمان سفره شما!\n\n"+url;try{if(navigator.share)await navigator.share({title:"منوی آنلاین اکبرجوجه بامزه",text:message,url});else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(message);alert("لینک منو کپی شد.");}else prompt("متن زیر را کپی کنید:",message);}catch(e){if(e.name!=="AbortError")prompt("متن زیر را کپی کنید:",message);}}
 let cart=[];try{const saved=JSON.parse(localStorage.getItem("bamzehCart")||"[]");if(Array.isArray(saved))cart=saved;}catch(e){cart=[];}
 function saveCart(){try{localStorage.setItem("bamzehCart",JSON.stringify(cart));}catch(e){}}
-function addToCart(name,option,price){const id=normalize(name)+"|"+option,existing=cart.find(x=>x.id===id);if(existing)existing.qty++;else cart.push({id,name:normalize(name),option,price:Number(price),qty:1});saveCart();renderCart();const f=document.getElementById("cartFloat");f.animate([{transform:"scale(1)"},{transform:"scale(1.05)"},{transform:"scale(1)"}],{duration:250});}
+function addToCart(name,option,price,menuItemId){
+const id=normalize(name)+"|"+option;
+const existing=cart.find(x=>x.id===id);
+if(existing){
+existing.qty++;
+}else{
+cart.push({
+id,
+menuItemId:Number(menuItemId)||0,
+name:normalize(name),
+option,
+price:Number(price),
+qty:1
+});
+}
+saveCart();
+renderCart();
+const f=document.getElementById("cartFloat");
+f.animate([{transform:"scale(1)"},{transform:"scale(1.05)"},{transform:"scale(1)"}],{duration:250});
+}
 function changeQty(id,amount){const x=cart.find(i=>i.id===id);if(!x)return;x.qty+=amount;if(x.qty<=0)cart=cart.filter(i=>i.id!==id);saveCart();renderCart();}
 function removeCartItem(id){cart=cart.filter(i=>i.id!==id);saveCart();renderCart();}
 function clearCart(){if(!cart.length)return;if(!confirm("سبد خرید کاملاً خالی شود؟"))return;cart=[];saveCart();renderCart();}
@@ -385,7 +415,100 @@ discountPercent=activeDiscountPercent,
 function closeCart(){
  document.getElementById("cartOverlay").classList.remove("open");
 }
-function showCheckoutMessage(){if(!cart.length){alert("سبد خرید خالی است!");return;}const name=prompt("نام و نام خانوادگی خود را وارد کنید:");if(name===null)return;if(!name.trim()){alert("لطفاً نام خود را وارد کنید.");return;}const phone=prompt("شماره تماس خود را وارد کنید:");if(phone===null)return;if(!phone.trim()){alert("لطفاً شماره تماس را وارد کنید.");return;}const method=prompt("روش دریافت سفارش را انتخاب کنید:\n۱- ارسال به آدرس\n۲- تحویل حضوری از رستوران");if(method===null)return;if(!["1","2","۱","۲"].includes(method.trim())){alert("لطفاً عدد ۱ یا ۲ را وارد کنید.");return;}const delivery=["1","۱"].includes(method.trim());let address="";if(delivery){address=prompt("لطفاً آدرس کامل محل تحویل را وارد کنید:");if(address===null)return;if(!address.trim()){alert("برای ارسال سفارش، وارد کردن آدرس ضروری است.");return;}}const note=prompt("اگر توضیحی برای سفارش دارید بنویسید (اختیاری):")||"ندارد",subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0),discount=subtotal*activeDiscountPercent/100,total=subtotal-discount,lines=cart.map((i,n)=>(n+1)+"- "+i.name+" ("+i.option+")\nتعداد: "+i.qty+"\nقیمت واحد: "+money(i.price)+"\nجمع: "+money(i.price*i.qty)).join("\n\n"),message="🍽️ سفارش جدید از منوی آنلاین اکبرجوجه بامزه\n━━━━━━━━━━━━━━\n👤 نام مشتری: "+name.trim()+"\n📞 شماره تماس: "+phone.trim()+"\n📦 روش دریافت: "+(delivery?"ارسال به آدرس":"تحویل حضوری")+"\n"+(delivery?"📍 آدرس: "+address.trim()+"\n":"")+"━━━━━━━━━━━━━━\n🛒 اقلام سفارش:\n\n"+lines+"\n\n━━━━━━━━━━━━━━\n💵 جمع اولیه: "+money(subtotal)+"\n🏷️ تخفیف "+activeDiscountPercent+"٪: "+money(discount)+"\n💰 مبلغ پرداختی: "+money(total)+"\n📝 توضیحات: "+note.trim();location.href="https://wa.me/989114924083?text="+encodeURIComponent(message);}
+
+async function showCheckoutMessage(){
+ if(!cart.length){
+  alert("سبد خرید خالی است!");
+  return;
+ }
+
+ const name=prompt("نام و نام خانوادگی خود را وارد کنید:");
+ if(name===null)return;
+ if(!name.trim()){
+  alert("لطفاً نام خود را وارد کنید.");
+  return;
+ }
+
+ const phone=prompt("شماره تماس خود را وارد کنید:");
+ if(phone===null)return;
+ if(phone.trim().length<8){
+  alert("لطفاً شماره تماس معتبر وارد کنید.");
+  return;
+ }
+
+ const method=prompt("روش دریافت سفارش را انتخاب کنید:\n۱- ارسال به آدرس\n۲- تحویل حضوری از رستوران");
+ if(method===null)return;
+
+ if(!["1","2","۱","۲"].includes(method.trim())){
+  alert("لطفاً عدد ۱ یا ۲ را وارد کنید.");
+  return;
+ }
+
+ const delivery=["1","۱"].includes(method.trim());
+ let address="";
+
+ if(delivery){
+  address=prompt("لطفاً آدرس کامل محل تحویل را وارد کنید:");
+  if(address===null)return;
+  if(!address.trim()){
+   alert("برای ارسال سفارش، وارد کردن آدرس ضروری است.");
+   return;
+  }
+ }
+
+ const note=prompt("اگر توضیحی برای سفارش دارید بنویسید (اختیاری):")||"";
+
+ const items=cart.map(i=>({
+  id:Number(i.menuItemId),
+  qty:Number(i.qty)
+ }));
+
+ if(items.some(i=>!Number.isSafeInteger(i.id)||i.id<=0)){
+  alert("شناسه یکی از غذاها معتبر نیست. لطفاً سبد خرید را دوباره بررسی کنید.");
+  return;
+ }
+
+ try{
+  const response=await fetch(
+   "https://ajbt-pos.akbarjoojeh-tabriz.workers.dev/api/public-orders",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     customer_name:name.trim(),
+     customer_phone:phone.trim(),
+     delivery_method:delivery?"delivery":"pickup",
+     delivery_address:address.trim(),
+     order_note:note.trim(),
+     items
+    })
+   }
+  );
+
+  const result=await response.json();
+
+  if(!response.ok)throw new Error(result.error||"ثبت سفارش انجام نشد.");
+
+  cart=[];
+  saveCart();
+  renderCart();
+
+  if(delivery){
+   alert(
+    "سفارش شما ثبت شد.\nشماره سفارش: "+result.receipt_number+
+    "\nهزینه ارسال توسط صندوق تعیین و مبلغ نهایی به شما اعلام می‌شود."
+   );
+  }else{
+   alert(
+    "سفارش شما ثبت شد.\nشماره سفارش: "+result.receipt_number+
+    "\nلطفاً منتظر اعلام مبلغ نهایی و تأیید صندوق باشید."
+   );
+  }
+
+ }catch(error){
+  alert("ثبت سفارش ناموفق بود:\n"+error.message);
+ }
+}
 const DISCOUNTS_URL="https://raw.githubusercontent.com/akbarjoojehtabriz-design/akbarjojeh-bamzeh-menu/main/discounts.json";
  let activeDiscountPercent=0;
 function escapeDiscountText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}[ch]));}
