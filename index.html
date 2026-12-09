@@ -517,6 +517,7 @@ async function showCheckoutMessage(){
     body:JSON.stringify({
      customer_name:name.trim(),
      customer_phone:phone.trim(),
+     table_number:new URLSearchParams(location.search).get("table"),
      delivery_method:delivery?"delivery":"pickup",
      delivery_address:address.trim(),
      order_note:note.trim(),
