@@ -469,23 +469,19 @@ async function showCheckoutMessage(){
   return;
  }
 
- const phone=prompt("شماره تماس خود را وارد کنید:");
- if(phone===null)return;
- if(phone.trim().length<8){
-  alert("لطفاً شماره تماس معتبر وارد کنید.");
-  return;
- }
+const tableNumber=new URLSearchParams(location.search).get("table");
+const isHall=!!tableNumber;
 
- const method=prompt("روش دریافت سفارش را انتخاب کنید:\n۱- ارسال به آدرس\n۲- تحویل حضوری از رستوران");
+const method=isHall?"hall":prompt("روش دریافت سفارش را انتخاب کنید:\n۱- ارسال به آدرس\n۲- تحویل حضوری از رستوران");
+
+if(!isHall){
  if(method===null)return;
-
  if(!["1","2","۱","۲"].includes(method.trim())){
   alert("لطفاً عدد ۱ یا ۲ را وارد کنید.");
   return;
  }
+}
 
-const tableNumber=new URLSearchParams(location.search).get("table");
-const isHall=!!tableNumber;
 const delivery=!isHall&&["1","۱"].includes(method.trim());
 let address="";
 
