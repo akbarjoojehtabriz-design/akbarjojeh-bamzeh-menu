@@ -468,7 +468,12 @@ async function showCheckoutMessage(){
   alert("لطفاً نام خود را وارد کنید.");
   return;
  }
-
+const phone=prompt("شماره تماس خود را وارد کنید:");
+if(phone===null)return;
+if(phone.trim().length<8){
+ alert("لطفاً شماره تماس معتبر وارد کنید.");
+ return;
+}
 const tableNumber=new URLSearchParams(location.search).get("table");
 const isHall=!!tableNumber;
  
