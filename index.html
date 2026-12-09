@@ -484,18 +484,19 @@ async function showCheckoutMessage(){
   return;
  }
 
- const delivery=["1","۱"].includes(method.trim());
- let address="";
+const tableNumber=new URLSearchParams(location.search).get("table");
+const isHall=!!tableNumber;
+const delivery=!isHall&&["1","۱"].includes(method.trim());
+let address="";
 
- if(delivery){
-  address=prompt("لطفاً آدرس کامل محل تحویل را وارد کنید:");
-  if(address===null)return;
-  if(!address.trim()){
-   alert("برای ارسال سفارش، وارد کردن آدرس ضروری است.");
-   return;
-  }
+if(delivery){
+ address=prompt("لطفاً آدرس کامل محل تحویل را وارد کنید:");
+ if(address===null)return;
+ if(!address.trim()){
+  alert("برای ارسال سفارش، وارد کردن آدرس ضروری است.");
+  return;
  }
-
+}
  const note=prompt("اگر توضیحی برای سفارش دارید بنویسید (اختیاری):")||"";
 
  const items=cart.map(i=>({
@@ -517,8 +518,8 @@ async function showCheckoutMessage(){
     body:JSON.stringify({
      customer_name:name.trim(),
      customer_phone:phone.trim(),
-     table_number:new URLSearchParams(location.search).get("table"),
-     delivery_method:delivery?"delivery":"pickup",
+table_number:isHall?Number(tableNumber):null,
+delivery_method:isHall?"hall":(delivery?"delivery":"pickup"),
      delivery_address:address.trim(),
      order_note:note.trim(),
      items
