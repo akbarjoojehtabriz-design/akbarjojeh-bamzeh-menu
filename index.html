@@ -456,6 +456,61 @@ function closeCart(){
  document.getElementById("cartOverlay").classList.remove("open");
 }
 
+
+let activeCustomerOrderToken="";
+let activeCustomerCardNumber="";
+function paymentEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function closeCustomerPayment(){const p=document.getElementById("customerPaymentPanel");if(p)p.style.display="none";}
+async function refreshCustomerPayment(){
+ if(!activeCustomerOrderToken)return;
+ const panel=document.getElementById("customerPaymentPanel");
+ if(panel)panel.innerHTML='<div style="padding:24px;text-align:center">در حال دریافت وضعیت سفارش...</div>';
+ try{
+  const r=await fetch("https://ajbt-pos.akbarjoojeh-tabriz.workers.dev/api/public-order?token="+encodeURIComponent(activeCustomerOrderToken),{cache:"no-store"});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"دریافت وضعیت سفارش ناموفق بود.");renderCustomerPayment(d);
+ }catch(e){if(panel)panel.innerHTML='<div style="background:white;color:#222;padding:22px;border-radius:12px">'+paymentEscape(e.message)+'<p><button onclick="refreshCustomerPayment()">تلاش دوباره</button> <button onclick="closeCustomerPayment()">بستن</button></p></div>';}
+}
+function renderCustomerPayment(d){
+ activeCustomerCardNumber=String(d.card_number||"");
+ let p=document.getElementById("customerPaymentPanel");
+ if(!p){p=document.createElement("div");p.id="customerPaymentPanel";document.body.appendChild(p);}
+ let status="",payment="";
+ if(d.order_status==="pending_delivery_fee"){
+  status='<div style="background:#fff4d6;padding:12px;border-radius:10px;margin:12px 0">سفارش ثبت شده است. صندوق هنوز هزینه ارسال را مشخص نکرده؛ لطفاً چند دقیقه بعد وضعیت را به‌روزرسانی کنید.</div>';
+ }else if(d.order_status==="pending_payment"){
+  status='<div style="background:#e8f5e9;padding:12px;border-radius:10px;margin:12px 0">مبلغ نهایی مشخص شد. لطفاً مبلغ را به کارت زیر واریز کنید.</div>';
+  payment='<div style="border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;text-align:right"><div>بانک: <b>'+paymentEscape(d.bank_name)+'</b></div><div style="margin-top:8px">شماره کارت:</div><div dir="ltr" style="font-size:20px;font-weight:bold;letter-spacing:1px;margin:6px 0">'+paymentEscape(d.card_number)+'</div><button onclick="copyCustomerCardNumber()">کپی شماره کارت</button><div style="margin-top:10px">به نام: <b>'+paymentEscape(d.card_holder)+'</b></div><div style="margin-top:12px;color:#9a3412;font-size:13px">پس از واریز، دکمه «پرداخت انجام شد» را بزنید. سفارش فقط پس از بررسی صندوق به آشپزخانه می‌رود.</div></div><button onclick="markCustomerPaymentDone()" style="width:100%;padding:13px;border:0;border-radius:10px;background:#166534;color:white;font-weight:bold">پرداخت انجام شد</button>';
+ }else if(d.order_status==="payment_reported"){
+  status='<div style="background:#fff4d6;padding:12px;border-radius:10px;margin:12px 0">اعلام پرداخت شما ثبت شد. صندوق باید واریز را در حساب بانکی بررسی کند؛ لطفاً منتظر تأیید نهایی بمانید.</div>';
+ }else if(["confirmed","preparing","ready","completed"].includes(d.order_status)){
+  const kitchenText=d.order_status==="confirmed"?"پرداخت تأیید شد و سفارش به آشپزخانه ارسال شده است.":d.order_status==="preparing"?"سفارش شما در حال آماده‌سازی است.":d.order_status==="ready"?"سفارش شما آماده تحویل است.":"سفارش شما تحویل شده است.";
+  status='<div style="background:#e8f5e9;padding:12px;border-radius:10px;margin:12px 0">'+kitchenText+' نوش جان! 🌹</div>';
+ }else{status='<div style="padding:12px;margin:12px 0">وضعیت سفارش: '+paymentEscape(d.order_status)+'</div>';}
+ p.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto";
+ p.innerHTML='<div style="background:white;color:#222;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:16px;padding:18px;box-sizing:border-box;text-align:center"><h2 style="margin:0 0 8px">پیگیری و پرداخت سفارش</h2><div>شماره سفارش: <b>'+paymentEscape(d.receipt_number)+'</b></div><div style="font-size:22px;font-weight:bold;margin:12px 0">مبلغ نهایی: '+money(Number(d.final_total||0))+'</div>'+status+payment+'<button onclick="refreshCustomerPayment()" style="margin:8px 4px;padding:10px 14px;border:1px solid #999;border-radius:9px;background:#fff;color:#222">به‌روزرسانی وضعیت</button><button onclick="closeCustomerPayment()" style="margin:8px 4px;padding:10px 14px;border:1px solid #999;border-radius:9px;background:#fff;color:#222">بستن</button><div style="font-size:12px;color:#666;margin-top:8px">با باز کردن دوباره سایت، امکان پیگیری این سفارش وجود دارد.</div></div>';
+}
+async function showCustomerPayment(token){
+ activeCustomerOrderToken=String(token||"");if(!activeCustomerOrderToken)return;
+ try{localStorage.setItem("ajbt_last_order_token",activeCustomerOrderToken);}catch(e){}
+ let p=document.getElementById("customerPaymentPanel");
+ if(!p){p=document.createElement("div");p.id="customerPaymentPanel";document.body.appendChild(p);}
+ p.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px";
+ p.innerHTML='<div style="background:white;color:#222;padding:24px;border-radius:16px">در حال دریافت وضعیت سفارش...</div>';
+ await refreshCustomerPayment();
+}
+async function copyCustomerCardNumber(){
+ try{if(!activeCustomerCardNumber)throw new Error("شماره کارت در این مرحله در دسترس نیست.");await navigator.clipboard.writeText(activeCustomerCardNumber);alert("شماره کارت کپی شد.");}
+ catch(e){alert("کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.");}
+}
+async function markCustomerPaymentDone(){
+ if(!activeCustomerOrderToken)return;
+ if(!confirm("آیا مبلغ نهایی را به شماره کارت نمایش‌داده‌شده واریز کرده‌اید؟"))return;
+ try{
+  const r=await fetch("https://ajbt-pos.akbarjoojeh-tabriz.workers.dev/api/public-order/paid?token="+encodeURIComponent(activeCustomerOrderToken),{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"ثبت اعلام پرداخت ناموفق بود.");renderCustomerPayment(d);
+ }catch(e){alert(e.message);}
+}
+
 async function showCheckoutMessage(){
  if(!cart.length){
   alert("سبد خرید خالی است!");
@@ -537,17 +592,11 @@ delivery_method:isHall?"hall":(delivery?"delivery":"pickup"),
   saveCart();
   renderCart();
 
-  if(delivery){
-   alert(
-    "سفارش شما ثبت شد.\nشماره سفارش: "+result.receipt_number+
-    "\nهزینه ارسال توسط صندوق تعیین و مبلغ نهایی به شما اعلام می‌شود."
-   );
-  }else{
-   alert(
-    "سفارش شما ثبت شد.\nشماره سفارش: "+result.receipt_number+
-    "\nلطفاً منتظر اعلام مبلغ نهایی و تأیید صندوق باشید."
-   );
+  if(!result.public_token){
+   alert("سفارش ثبت شد اما شناسه پیگیری دریافت نشد. لطفاً با رستوران تماس بگیرید. شماره سفارش: "+result.receipt_number);
+   return;
   }
+  await showCustomerPayment(result.public_token);
 
  }catch(error){
   alert("ثبت سفارش ناموفق بود:\n"+error.message);
@@ -591,6 +640,7 @@ function applyTheme(){const dark=localStorage.getItem("bamzehTheme")==="dark";do
 document.getElementById("themeToggle").addEventListener("click",()=>{const dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",dark);try{localStorage.setItem("bamzehTheme",dark?"dark":"light");}catch(e){}applyTheme();});
 function render(){renderFeatured();renderExclusive();renderMenu();}
 render();renderCart();applyTheme();applyLanguage();loadPublicMenu();
+try{const savedOrderToken=localStorage.getItem("ajbt_last_order_token");if(savedOrderToken)showCustomerPayment(savedOrderToken);}catch(e){}
 const menuUrl="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";document.getElementById("menuQR").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(menuUrl);document.getElementById("menuLink").href=menuUrl;
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(error=>console.error("Service Worker registration failed:",error));});}
 </script>
