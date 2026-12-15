@@ -91,6 +91,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 @media(min-width:1250px){.items{grid-template-columns:repeat(4,minmax(0,1fr))}.item-photo{height:205px}.wrap{width:min(100% - 64px,1720px)}}
 @media(max-width:480px){.header-tools{left:10px;top:10px}.tool-btn{width:35px;height:35px}.item-top{gap:7px}.price-wrap{gap:8px}.price{font-size:12px}.item-body{padding:10px}.cart-float{bottom:10px;left:10px}}
 html[dir="ltr"] body{text-align:left}html[dir="ltr"] .header-tools{left:auto;right:14px}html[dir="ltr"] .cart-float{left:auto;right:12px}
+.brand-footer{text-align:center;padding:30px 16px;font-size:25px;font-weight:900;color:var(--red);letter-spacing:.2px}
 </style>
 </head>
 <body>
@@ -117,9 +118,6 @@ html[dir="ltr"] body{text-align:left}html[dir="ltr"] .header-tools{left:auto;rig
 <section id="menu" class="section-block">
  <div class="section-title"><h2 data-i18n="menuTitle">منوی رستوران</h2></div>
  <div class="search-box"><input id="searchInput" type="search" placeholder="جست‌وجوی نام غذا..." aria-label="جست‌وجوی غذا"></div>
- <div class="filters" id="filters">
-  <button class="active" data-filter="همه">همه</button><button data-filter="اصلی">غذای اصلی</button><button data-filter="گیاهی">غذای گیاهی</button><button data-filter="سوپ و آش">سوپ و آش</button><button data-filter="سالاد">سالاد</button><button data-filter="پیش‌غذا">پیش‌غذا</button><button data-filter="نوشیدنی">نوشیدنی</button><button data-filter="علاقه‌مندی‌ها">❤️ علاقه‌مندی‌ها</button>
- </div>
  <nav class="tabs" id="tabs" aria-label="دسته‌بندی منو"></nav><div class="section-title"><h2 id="sectionName"></h2></div><div class="items" id="items"></div>
 </section>
 <section class="section-block">
@@ -133,7 +131,7 @@ html[dir="ltr"] body{text-align:left}html[dir="ltr"] .header-tools{left:auto;rig
  <div class="address-card"><strong data-i18n="addressTitle">📍 آدرس رستوران</strong><p>تبریز، ولیعصر، پروین اعتصامی شمالی، نبش شش‌متری هشتم، ایران</p><div class="address-actions"><a class="map-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2%20%D9%88%D9%84%DB%8C%D8%B9%D8%B5%D8%B1%20%D9%BE%D8%B1%D9%88%DB%8C%D9%86%20%D8%A7%D8%B9%D8%AA%D8%B5%D8%A7%D9%85%DB%8C%20%D8%B4%D9%85%D8%A7%D9%84%DB%8C%20%D9%86%D8%A8%D8%B4%20%D8%B4%D8%B4%E2%80%8C%D9%85%D8%AA%D8%B1%DB%8C%20%D9%87%D8%B4%D8%AA%D9%85" data-i18n="directions">مسیریابی تا رستوران</a></div></div>
 </section>
 <section class="section-block"><div class="section-title"><h2 data-i18n="qrTitle">منوی آنلاین با یک اسکن</h2></div><div class="qr-card"><strong data-i18n="qrLead">QR Code اختصاصی منوی اکبرجوجه بامزه</strong><img id="menuQR" alt="QR Code منوی آنلاین رستوران"><p data-i18n="qrDesc">با دوربین گوشی اسکن کنید و مستقیم وارد منوی رستوران شوید.</p><a id="menuLink" href="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/" target="_blank" rel="noopener" data-i18n="onlineMenu">مشاهده منوی آنلاین</a></div></section>
-<footer style="text-align:center;padding:25px;">اکبرجوجه بامزه س ❤️<br><a href="admin.html" style="display:inline-block;margin-top:15px;padding:12px 25px;background:#7b281d;color:white;border-radius:10px;text-decoration:none;font-size:14px;font-weight:bold;" data-i18n="admin">⚙️ ورود به پنل مدیریت</a></footer>
+<footer class="brand-footer">اکبرجوجه بامزه س ❤️</footer>
 </main>
 <button class="cart-float empty-cart" id="cartFloat" onclick="openCart()" aria-label="سبد خرید"><span class="cart-label">🛒 <span data-i18n="cart">سبد خرید</span><small id="cartFloatTotal">سبد شما خالی است</small></span><span class="cart-count" id="cartCount">۰</span></button>
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"><div class="cart-panel" onclick="event.stopPropagation()">
@@ -284,18 +282,25 @@ tabs.innerHTML="";
 liveSections.forEach((section,index)=>{
 const b=document.createElement("button");
 b.textContent=tr(section.title);
-b.className=index===active?"active":"";
+b.className=!favoriteMode&&index===active?"active":"";
 b.onclick=()=>{
 active=index;
 currentFilter="همه";
 favoriteMode=false;
-document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
-document.querySelector('[data-filter="همه"]').classList.add("active");
 searchInput.value="";
 render();
 };
 tabs.appendChild(b);
 });
+const fav=document.createElement("button");
+fav.textContent=language==="en"?"♥ Favorites":"❤️ علاقه‌مندی‌ها";
+fav.className=favoriteMode?"active":"";
+fav.onclick=()=>{
+currentFilter="علاقه‌مندی‌ها";
+favoriteMode=true;
+renderMenu();
+};
+tabs.appendChild(fav);
 }
 function addButtonsHTML(item){
 const key=normalize(item.name),safeKey=encodeURIComponent(key),menuId=Number(item.id)||0;
@@ -349,8 +354,7 @@ renderTabs();
 }
 function renderFeatured(){const grid=document.getElementById("featuredGrid");grid.innerHTML=featured.map(entry=>{const item=findItem(entry.section,entry.item);if(!item)return "";const src=getImage(item),photo=src?`<img src="${src}" alt="${entry.title}" loading="lazy" onerror="this.style.display='none'">`:"";let price="";if(item.rice!==undefined)price=money(item.rice);else if(item.price!==undefined)price=money(item.price);return `<div class="featured-card" onclick="goToItem('${encodeURIComponent(entry.section)}','${encodeURIComponent(entry.item)}')">${photo}<div class="featured-content"><div class="featured-name">${tr(entry.title)}</div>${price?`<div class="featured-price">${price}</div>`:""}<div class="featured-link">${language==="en"?"View in menu →":"مشاهده در منوی اصلی ←"}</div></div></div>`;}).join("");}
 function renderExclusive(){document.getElementById("exclusiveGrid").innerHTML=exclusive.map(name=>`<article class="exclusive-card"><span class="badge special">${language==="en"?"Bamzeh Exclusive":"اختصاصی بامزه"}</span><h3>${name}</h3><p>${language==="en"?"Call the restaurant for price and availability.":"برای اطلاع از قیمت و موجودی، با رستوران تماس بگیرید."}</p></article>`).join("");}
-function goToItem(section,item){active=sections.findIndex(x=>x.title===decodeURIComponent(section));if(active<0)return;currentFilter="همه";favoriteMode=false;searchInput.value="";document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));document.querySelector('[data-filter="همه"]').classList.add("active");render();document.getElementById("menu").scrollIntoView({behavior:"smooth"});}
-document.querySelectorAll(".filters button").forEach(button=>button.addEventListener("click",()=>{currentFilter=button.dataset.filter;favoriteMode=currentFilter==="علاقه‌مندی‌ها";document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderMenu();}));
+function goToItem(section,item){active=sections.findIndex(x=>x.title===decodeURIComponent(section));if(active<0)return;currentFilter="همه";favoriteMode=false;searchInput.value="";render();document.getElementById("menu").scrollIntoView({behavior:"smooth"});}
 searchInput.addEventListener("input",renderMenu);
 async function shareMenu(){const url="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/",message="🍽️ منوی آنلاین اکبرجوجه بامزه\nطعم شمال، مهمان سفره شما!\n\n"+url;try{if(navigator.share)await navigator.share({title:"منوی آنلاین اکبرجوجه بامزه",text:message,url});else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(message);alert("لینک منو کپی شد.");}else prompt("متن زیر را کپی کنید:",message);}catch(e){if(e.name!=="AbortError")prompt("متن زیر را کپی کنید:",message);}}
 let cart=[];try{const saved=JSON.parse(localStorage.getItem("bamzehCart")||"[]");if(Array.isArray(saved))cart=saved;}catch(e){cart=[];}
