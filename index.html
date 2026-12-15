@@ -91,7 +91,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 @media(min-width:1250px){.items{grid-template-columns:repeat(4,minmax(0,1fr))}.item-photo{height:205px}.wrap{width:min(100% - 64px,1720px)}}
 @media(max-width:480px){.header-tools{left:10px;top:10px}.tool-btn{width:35px;height:35px}.item-top{gap:7px}.price-wrap{gap:8px}.price{font-size:12px}.item-body{padding:10px}.cart-float{bottom:10px;left:10px}}
 html[dir="ltr"] body{text-align:left}html[dir="ltr"] .header-tools{left:auto;right:14px}html[dir="ltr"] .cart-float{left:auto;right:12px}
-.brand-footer{text-align:center;padding:30px 16px;font-size:25px;font-weight:900;color:var(--red);letter-spacing:.2px}
 </style>
 </head>
 <body>
@@ -118,6 +117,9 @@ html[dir="ltr"] body{text-align:left}html[dir="ltr"] .header-tools{left:auto;rig
 <section id="menu" class="section-block">
  <div class="section-title"><h2 data-i18n="menuTitle">منوی رستوران</h2></div>
  <div class="search-box"><input id="searchInput" type="search" placeholder="جست‌وجوی نام غذا..." aria-label="جست‌وجوی غذا"></div>
+ <div class="filters" id="filters">
+  <button class="active" data-filter="همه">همه</button><button data-filter="اصلی">غذای اصلی</button><button data-filter="گیاهی">غذای گیاهی</button><button data-filter="سوپ و آش">سوپ و آش</button><button data-filter="سالاد">سالاد</button><button data-filter="پیش‌غذا">پیش‌غذا</button><button data-filter="نوشیدنی">نوشیدنی</button><button data-filter="علاقه‌مندی‌ها">❤️ علاقه‌مندی‌ها</button>
+ </div>
  <nav class="tabs" id="tabs" aria-label="دسته‌بندی منو"></nav><div class="section-title"><h2 id="sectionName"></h2></div><div class="items" id="items"></div>
 </section>
 <section class="section-block">
@@ -131,7 +133,7 @@ html[dir="ltr"] body{text-align:left}html[dir="ltr"] .header-tools{left:auto;rig
  <div class="address-card"><strong data-i18n="addressTitle">📍 آدرس رستوران</strong><p>تبریز، ولیعصر، پروین اعتصامی شمالی، نبش شش‌متری هشتم، ایران</p><div class="address-actions"><a class="map-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2%20%D9%88%D9%84%DB%8C%D8%B9%D8%B5%D8%B1%20%D9%BE%D8%B1%D9%88%DB%8C%D9%86%20%D8%A7%D8%B9%D8%AA%D8%B5%D8%A7%D9%85%DB%8C%20%D8%B4%D9%85%D8%A7%D9%84%DB%8C%20%D9%86%D8%A8%D8%B4%20%D8%B4%D8%B4%E2%80%8C%D9%85%D8%AA%D8%B1%DB%8C%20%D9%87%D8%B4%D8%AA%D9%85" data-i18n="directions">مسیریابی تا رستوران</a></div></div>
 </section>
 <section class="section-block"><div class="section-title"><h2 data-i18n="qrTitle">منوی آنلاین با یک اسکن</h2></div><div class="qr-card"><strong data-i18n="qrLead">QR Code اختصاصی منوی اکبرجوجه بامزه</strong><img id="menuQR" alt="QR Code منوی آنلاین رستوران"><p data-i18n="qrDesc">با دوربین گوشی اسکن کنید و مستقیم وارد منوی رستوران شوید.</p><a id="menuLink" href="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/" target="_blank" rel="noopener" data-i18n="onlineMenu">مشاهده منوی آنلاین</a></div></section>
-<footer class="brand-footer">اکبرجوجه بامزه س ❤️</footer>
+<footer style="text-align:center;padding:25px;">اکبرجوجه بامزه س ❤️<br><a href="admin.html" style="display:inline-block;margin-top:15px;padding:12px 25px;background:#7b281d;color:white;border-radius:10px;text-decoration:none;font-size:14px;font-weight:bold;" data-i18n="admin">⚙️ ورود به پنل مدیریت</a></footer>
 </main>
 <button class="cart-float empty-cart" id="cartFloat" onclick="openCart()" aria-label="سبد خرید"><span class="cart-label">🛒 <span data-i18n="cart">سبد خرید</span><small id="cartFloatTotal">سبد شما خالی است</small></span><span class="cart-count" id="cartCount">۰</span></button>
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"><div class="cart-panel" onclick="event.stopPropagation()">
@@ -282,25 +284,18 @@ tabs.innerHTML="";
 liveSections.forEach((section,index)=>{
 const b=document.createElement("button");
 b.textContent=tr(section.title);
-b.className=!favoriteMode&&index===active?"active":"";
+b.className=index===active?"active":"";
 b.onclick=()=>{
 active=index;
 currentFilter="همه";
 favoriteMode=false;
+document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+document.querySelector('[data-filter="همه"]').classList.add("active");
 searchInput.value="";
 render();
 };
 tabs.appendChild(b);
 });
-const fav=document.createElement("button");
-fav.textContent=language==="en"?"♥ Favorites":"❤️ علاقه‌مندی‌ها";
-fav.className=favoriteMode?"active":"";
-fav.onclick=()=>{
-currentFilter="علاقه‌مندی‌ها";
-favoriteMode=true;
-renderMenu();
-};
-tabs.appendChild(fav);
 }
 function addButtonsHTML(item){
 const key=normalize(item.name),safeKey=encodeURIComponent(key),menuId=Number(item.id)||0;
@@ -354,7 +349,8 @@ renderTabs();
 }
 function renderFeatured(){const grid=document.getElementById("featuredGrid");grid.innerHTML=featured.map(entry=>{const item=findItem(entry.section,entry.item);if(!item)return "";const src=getImage(item),photo=src?`<img src="${src}" alt="${entry.title}" loading="lazy" onerror="this.style.display='none'">`:"";let price="";if(item.rice!==undefined)price=money(item.rice);else if(item.price!==undefined)price=money(item.price);return `<div class="featured-card" onclick="goToItem('${encodeURIComponent(entry.section)}','${encodeURIComponent(entry.item)}')">${photo}<div class="featured-content"><div class="featured-name">${tr(entry.title)}</div>${price?`<div class="featured-price">${price}</div>`:""}<div class="featured-link">${language==="en"?"View in menu →":"مشاهده در منوی اصلی ←"}</div></div></div>`;}).join("");}
 function renderExclusive(){document.getElementById("exclusiveGrid").innerHTML=exclusive.map(name=>`<article class="exclusive-card"><span class="badge special">${language==="en"?"Bamzeh Exclusive":"اختصاصی بامزه"}</span><h3>${name}</h3><p>${language==="en"?"Call the restaurant for price and availability.":"برای اطلاع از قیمت و موجودی، با رستوران تماس بگیرید."}</p></article>`).join("");}
-function goToItem(section,item){active=sections.findIndex(x=>x.title===decodeURIComponent(section));if(active<0)return;currentFilter="همه";favoriteMode=false;searchInput.value="";render();document.getElementById("menu").scrollIntoView({behavior:"smooth"});}
+function goToItem(section,item){active=sections.findIndex(x=>x.title===decodeURIComponent(section));if(active<0)return;currentFilter="همه";favoriteMode=false;searchInput.value="";document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));document.querySelector('[data-filter="همه"]').classList.add("active");render();document.getElementById("menu").scrollIntoView({behavior:"smooth"});}
+document.querySelectorAll(".filters button").forEach(button=>button.addEventListener("click",()=>{currentFilter=button.dataset.filter;favoriteMode=currentFilter==="علاقه‌مندی‌ها";document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderMenu();}));
 searchInput.addEventListener("input",renderMenu);
 async function shareMenu(){const url="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/",message="🍽️ منوی آنلاین اکبرجوجه بامزه\nطعم شمال، مهمان سفره شما!\n\n"+url;try{if(navigator.share)await navigator.share({title:"منوی آنلاین اکبرجوجه بامزه",text:message,url});else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(message);alert("لینک منو کپی شد.");}else prompt("متن زیر را کپی کنید:",message);}catch(e){if(e.name!=="AbortError")prompt("متن زیر را کپی کنید:",message);}}
 let cart=[];try{const saved=JSON.parse(localStorage.getItem("bamzehCart")||"[]");if(Array.isArray(saved))cart=saved;}catch(e){cart=[];}
@@ -460,6 +456,81 @@ function closeCart(){
  document.getElementById("cartOverlay").classList.remove("open");
 }
 
+
+let activeCustomerOrderToken="";
+let activeCustomerCardNumber="";
+let customerPaymentPollTimer=null;
+let customerPaymentPollBusy=false;
+let customerPaymentLoaded=false;
+function paymentEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function closeCustomerPayment(){
+ if(customerPaymentPollTimer){clearInterval(customerPaymentPollTimer);customerPaymentPollTimer=null;}
+ const p=document.getElementById("customerPaymentPanel");if(p)p.style.display="none";
+}
+async function refreshCustomerPayment(){
+ if(!activeCustomerOrderToken||customerPaymentPollBusy)return;
+ const token=activeCustomerOrderToken;
+ const panel=document.getElementById("customerPaymentPanel");
+ if(!customerPaymentLoaded&&panel)panel.innerHTML='<div style="padding:24px;text-align:center">در حال دریافت وضعیت سفارش...</div>';
+ customerPaymentPollBusy=true;
+ try{
+  const r=await fetch("https://ajbt-pos.akbarjoojeh-tabriz.workers.dev/api/public-order?token="+encodeURIComponent(token),{cache:"no-store"});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"دریافت وضعیت سفارش ناموفق بود.");
+  if(token!==activeCustomerOrderToken)return;
+  renderCustomerPayment(d);
+  customerPaymentLoaded=true;
+ }catch(e){
+  if(token===activeCustomerOrderToken&&panel&&panel.style.display!=="none")panel.innerHTML='<div style="background:white;color:#222;padding:22px;border-radius:12px">'+paymentEscape(e.message)+'<p><button onclick="refreshCustomerPayment()">تلاش دوباره</button> <button onclick="closeCustomerPayment()">بستن</button></p></div>';
+ }finally{customerPaymentPollBusy=false;}
+}
+function renderCustomerPayment(d){
+ activeCustomerCardNumber=String(d.card_number||"");
+ let p=document.getElementById("customerPaymentPanel");
+ if(!p){p=document.createElement("div");p.id="customerPaymentPanel";document.body.appendChild(p);}
+ let status="",payment="";
+ if(d.order_status==="pending_delivery_fee"){
+  status='<div style="background:#fff4d6;padding:12px;border-radius:10px;margin:12px 0">سفارش ثبت شده است. صندوق هنوز هزینه ارسال را مشخص نکرده؛ لطفاً چند دقیقه بعد وضعیت را به‌روزرسانی کنید.</div>';
+ }else if(d.order_status==="pending_payment"){
+  status='<div style="background:#e8f5e9;padding:12px;border-radius:10px;margin:12px 0">مبلغ نهایی مشخص شد. لطفاً مبلغ را به کارت زیر واریز کنید.</div>';
+  payment='<div style="border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0;text-align:right"><div>بانک: <b>'+paymentEscape(d.bank_name)+'</b></div><div style="margin-top:8px">شماره کارت:</div><div dir="ltr" style="font-size:20px;font-weight:bold;letter-spacing:1px;margin:6px 0">'+paymentEscape(d.card_number)+'</div><button onclick="copyCustomerCardNumber()">کپی شماره کارت</button><div style="margin-top:10px">به نام: <b>'+paymentEscape(d.card_holder)+'</b></div><div style="margin-top:12px;color:#9a3412;font-size:13px">پس از واریز، دکمه «پرداخت انجام شد» را بزنید. سفارش فقط پس از بررسی صندوق به آشپزخانه می‌رود.</div></div><button onclick="markCustomerPaymentDone()" style="width:100%;padding:13px;border:0;border-radius:10px;background:#166534;color:white;font-weight:bold">پرداخت انجام شد</button>';
+ }else if(d.order_status==="payment_reported"){
+  status='<div style="background:#fff4d6;padding:12px;border-radius:10px;margin:12px 0">اعلام پرداخت شما ثبت شد. صندوق باید واریز را در حساب بانکی بررسی کند؛ لطفاً منتظر تأیید نهایی بمانید.</div>';
+ }else if(["confirmed","preparing","ready","completed"].includes(d.order_status)){
+  const kitchenText=d.order_status==="confirmed"?"پرداخت تأیید شد و سفارش به آشپزخانه ارسال شده است.":d.order_status==="preparing"?"سفارش شما در حال آماده‌سازی است.":d.order_status==="ready"?"سفارش شما آماده تحویل است.":"سفارش شما تحویل شده است.";
+  status='<div style="background:#e8f5e9;padding:12px;border-radius:10px;margin:12px 0">'+kitchenText+' نوش جان! 🌹</div>';
+ }else{status='<div style="padding:12px;margin:12px 0">وضعیت سفارش: '+paymentEscape(d.order_status)+'</div>';}
+ p.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto";
+ p.innerHTML='<div style="background:white;color:#222;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:16px;padding:18px;box-sizing:border-box;text-align:center"><h2 style="margin:0 0 8px">پیگیری و پرداخت سفارش</h2><div>شماره سفارش: <b>'+paymentEscape(d.receipt_number)+'</b></div><div style="font-size:22px;font-weight:bold;margin:12px 0">مبلغ نهایی: '+money(Number(d.final_total||0))+'</div>'+status+payment+'<button onclick="refreshCustomerPayment()" style="margin:8px 4px;padding:10px 14px;border:1px solid #999;border-radius:9px;background:#fff;color:#222">به‌روزرسانی وضعیت</button><button onclick="closeCustomerPayment()" style="margin:8px 4px;padding:10px 14px;border:1px solid #999;border-radius:9px;background:#fff;color:#222">بستن</button><div style="font-size:12px;color:#666;margin-top:8px">با باز کردن دوباره سایت، امکان پیگیری این سفارش وجود دارد.</div></div>';
+}
+async function showCustomerPayment(token){
+ const nextToken=String(token||"");if(!nextToken)return;
+ if(customerPaymentPollTimer){clearInterval(customerPaymentPollTimer);customerPaymentPollTimer=null;}
+ if(nextToken!==activeCustomerOrderToken){customerPaymentLoaded=false;}
+ activeCustomerOrderToken=nextToken;
+ try{localStorage.setItem("ajbt_last_order_token",activeCustomerOrderToken);}catch(e){}
+ let p=document.getElementById("customerPaymentPanel");
+ if(!p){p=document.createElement("div");p.id="customerPaymentPanel";document.body.appendChild(p);}
+ p.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto";
+ p.innerHTML='<div style="background:white;color:#222;padding:24px;border-radius:16px">در حال دریافت وضعیت سفارش...</div>';
+ await refreshCustomerPayment();
+ customerPaymentPollTimer=setInterval(()=>{
+  const panel=document.getElementById("customerPaymentPanel");
+  if(panel&&panel.style.display!=="none")refreshCustomerPayment();
+ },5000);
+}
+async function copyCustomerCardNumber(){
+ try{if(!activeCustomerCardNumber)throw new Error("شماره کارت در این مرحله در دسترس نیست.");await navigator.clipboard.writeText(activeCustomerCardNumber);alert("شماره کارت کپی شد.");}
+ catch(e){alert("کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.");}
+}
+async function markCustomerPaymentDone(){
+ if(!activeCustomerOrderToken)return;
+ if(!confirm("آیا مبلغ نهایی را به شماره کارت نمایش‌داده‌شده واریز کرده‌اید؟"))return;
+ try{
+  const r=await fetch("https://ajbt-pos.akbarjoojeh-tabriz.workers.dev/api/public-order/paid?token="+encodeURIComponent(activeCustomerOrderToken),{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"ثبت اعلام پرداخت ناموفق بود.");renderCustomerPayment(d);
+ }catch(e){alert(e.message);}
+}
+
 async function showCheckoutMessage(){
  if(!cart.length){
   alert("سبد خرید خالی است!");
@@ -541,17 +612,11 @@ delivery_method:isHall?"hall":(delivery?"delivery":"pickup"),
   saveCart();
   renderCart();
 
-  if(delivery){
-   alert(
-    "سفارش شما ثبت شد.\nشماره سفارش: "+result.receipt_number+
-    "\nهزینه ارسال توسط صندوق تعیین و مبلغ نهایی به شما اعلام می‌شود."
-   );
-  }else{
-   alert(
-    "سفارش شما ثبت شد.\nشماره سفارش: "+result.receipt_number+
-    "\nلطفاً منتظر اعلام مبلغ نهایی و تأیید صندوق باشید."
-   );
+  if(!result.public_token){
+   alert("سفارش ثبت شد اما شناسه پیگیری دریافت نشد. لطفاً با رستوران تماس بگیرید. شماره سفارش: "+result.receipt_number);
+   return;
   }
+  await showCustomerPayment(result.public_token);
 
  }catch(error){
   alert("ثبت سفارش ناموفق بود:\n"+error.message);
@@ -595,6 +660,7 @@ function applyTheme(){const dark=localStorage.getItem("bamzehTheme")==="dark";do
 document.getElementById("themeToggle").addEventListener("click",()=>{const dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",dark);try{localStorage.setItem("bamzehTheme",dark?"dark":"light");}catch(e){}applyTheme();});
 function render(){renderFeatured();renderExclusive();renderMenu();}
 render();renderCart();applyTheme();applyLanguage();loadPublicMenu();
+try{const savedOrderToken=localStorage.getItem("ajbt_last_order_token");if(savedOrderToken)showCustomerPayment(savedOrderToken);}catch(e){}
 const menuUrl="https://akbarjoojehtabriz-design.github.io/akbarjojeh-bamzeh-menu/";document.getElementById("menuQR").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(menuUrl);document.getElementById("menuLink").href=menuUrl;
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(error=>console.error("Service Worker registration failed:",error));});}
 </script>
