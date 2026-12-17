@@ -259,7 +259,7 @@ title:category,
 items:data.filter(x=>x.category===category).map(x=>{
 const clean=s=>normalize(s).replace(/^(کته|خوراک|خورشت)\s*/,"").replace(/\([^)]*\)/g,"").replace(/قزل\s*آلا/g,"").replace(/[‌\s]/g,"");
 const old=originalItems.find(y=>clean(y.name)===clean(x.name));
-return {id:x.id,name:x.name,price:Number(x.price),desc:old?.desc||"",sectionTitle:category};
+return {id:x.id,name:x.name,price:Number(x.price),imageUrl:x.image_url||"",desc:old?.desc||"",sectionTitle:category};
 })
 }));
 allItems=liveSections.flatMap((section,index)=>section.items.map(item=>({...item,sectionTitle:section.title,sectionIndex:index})));
@@ -273,7 +273,7 @@ console.error("خطا در اتصال منوی صندوق:",error);
 function findItem(sectionName,itemName){
 return allItems.find(x=>x.sectionTitle===sectionName&&normalize(x.name)===normalize(itemName));
 }
-function getImage(item){return imageMap[normalize(item.name)]||"";}
+function getImage(item){return item.imageUrl||imageMap[normalize(item.name)]||"";}
 function priceMarkup(item,sectionTitle){if(item.rice!==undefined){const riceLabel=sectionTitle==="کته ماهی"?"با برنج":"با کته";return `<div class="price">${money(item.rice)}<small>${tr(riceLabel)}</small></div><div class="price">${money(item.noRice)}<small>${tr("خوراک")}</small></div>`;}if(item.price!==undefined)return `<div class="price">${money(item.price)}</div>`;return `<div class="price">${tr("قیمت روز")}</div>`;}
 function getBadges(item){const key=normalize(item.name);let html="";if(popularItems.map(normalize).includes(key))html+='<span class="badge popular">⭐ '+(language==="en"?"Popular":"محبوب")+'</span>';if(bestSellerItems.map(normalize).includes(key))html+='<span class="badge best">🔥 '+(language==="en"?"Bestseller":"پرفروش")+'</span>';if(newItems.map(normalize).includes(key))html+='<span class="badge new">🆕 '+(language==="en"?"New":"جدید")+'</span>';return html;}
 function saveFavorites(){try{localStorage.setItem("bamzehFavorites",JSON.stringify(favorites));}catch(e){}}
